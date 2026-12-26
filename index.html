@@ -635,15 +635,650 @@
     height: 54px;
   }
 
-  /* ================= FULL STAGE SCREENS (REVEAL, DREAMHOUSE, CREDITS) ================= */
+  /* ================= FULL STAGE SCREENS (REVEAL, DREAMHOUSE, ROOM, SHOWCASE, LEADERBOARD, CREDITS) ================= */
   #screen-reveal,
   #screen-dreamhouse,
+  #screen-showcase,
+  #screen-leaderboard,
   #screen-credits {
     flex-direction: column;
     align-items: center;
     justify-content: center;
     background: #170a2b;
     position: relative;
+  }
+
+  /* Reveal Spa Score Card (Upper-right during Pedestal Reveal) */
+  #reveal-score-card {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: clamp(195px, 27vw, 275px);
+    background: linear-gradient(180deg, rgba(76, 32, 132, 0.95) 0%, rgba(36, 13, 72, 0.97) 100%);
+    border: 3px solid var(--ink);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.35),
+      inset 0 0 0 2.5px var(--gold),
+      0 8px 20px rgba(0, 0, 0, 0.55);
+    border-radius: 16px;
+    padding: 10px 14px 12px;
+    color: #ffffff;
+    z-index: 6;
+    opacity: 0;
+    transform: translateX(18px) scale(0.92);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 1.25, 0.3, 1);
+    pointer-events: none;
+  }
+
+  #reveal-score-card.shown {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .score-card-header {
+    font-size: clamp(12px, 1.5vw, 15px);
+    font-weight: 900;
+    color: var(--gold-hi);
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 2px var(--ink);
+    border-bottom: 2px solid rgba(255, 243, 176, 0.35);
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+
+  .score-big-num {
+    text-align: center;
+    font-size: clamp(28px, 3.8vw, 40px);
+    font-weight: 900;
+    line-height: 1.05;
+    background: linear-gradient(180deg, #fffdf0 0%, #ffe066 55%, #f09e24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 var(--ink));
+  }
+
+  .score-stars-row {
+    text-align: center;
+    font-size: clamp(15px, 2vw, 20px);
+    color: #ffd24c;
+    text-shadow: 0 2px 0 var(--ink);
+    margin: 2px 0;
+  }
+
+  .score-rank-label {
+    text-align: center;
+    font-size: clamp(12px, 1.45vw, 14px);
+    font-weight: 900;
+    color: #ffb8e2;
+    text-shadow: 0 1px 2px var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .score-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: clamp(11px, 1.25vw, 13px);
+    font-weight: 800;
+    background: rgba(20, 7, 42, 0.45);
+    border: 1.5px solid rgba(255, 224, 102, 0.35);
+    border-radius: 10px;
+    padding: 6px 9px;
+  }
+
+  .score-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    color: #fff6fc;
+  }
+
+  .score-breakdown-row span:last-child {
+    color: #ffe270;
+  }
+
+  /* Dreamhouse Interactive Cursor & Hint */
+  #dreamhouse-canvas {
+    cursor: pointer;
+  }
+
+  .dreamhouse-top-tip {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    padding: 6px 16px;
+    background: linear-gradient(180deg, rgba(64, 28, 108, 0.92), rgba(30, 12, 58, 0.95));
+    border: 2.5px solid var(--ink);
+    box-shadow: inset 0 0 0 2px var(--gold), 0 5px 14px rgba(0, 0, 0, 0.45);
+    border-radius: 18px;
+    color: #fff8d6;
+    font-size: clamp(12px, 1.5vw, 15px);
+    font-weight: 900;
+    text-shadow: 0 2px 2px var(--ink);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* ================= SCREEN 4B: MUSE ROOM DECORATOR ================= */
+  #screen-room {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 10px;
+    background: radial-gradient(circle at 40% 30%, #6d3a9e 0%, #38175c 100%);
+  }
+
+  .room-stage-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .room-canvas-frame {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    background: #1d0e2b;
+    border: 3.5px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 3px var(--gold), 0 6px 18px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #room-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #f9e6f6;
+  }
+
+  .room-score-pill {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    padding: 5px 12px;
+    background: linear-gradient(180deg, rgba(64, 28, 108, 0.94), rgba(30, 12, 58, 0.96));
+    border: 2.5px solid var(--ink);
+    box-shadow: inset 0 0 0 2px var(--gold), 0 4px 10px rgba(0, 0, 0, 0.4);
+    border-radius: 16px;
+    color: var(--gold-hi);
+    font-size: 13px;
+    font-weight: 900;
+    text-shadow: 0 1px 2px var(--ink);
+  }
+
+  .room-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: linear-gradient(180deg, #4b2b8a 0%, #2b1559 100%);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.3), inset 0 0 0 2px rgba(255, 240, 175, 0.65);
+    color: #ffffff;
+    font-weight: 800;
+    flex-wrap: wrap;
+  }
+
+  .room-caption {
+    flex: 1;
+    min-width: 150px;
+    font-size: clamp(12px, 1.5vw, 15px);
+    text-shadow: 0 2px 2px var(--ink);
+  }
+
+  .room-controls-col {
+    width: clamp(240px, 31vw, 330px);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: linear-gradient(180deg, #fffafd 0%, #f9e6f6 65%, #ecd0ec 100%);
+    border: 3.5px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 3px var(--gold), 0 8px 18px rgba(0, 0, 0, 0.45);
+    padding: 10px;
+    overflow: hidden;
+  }
+
+  .room-panel-title {
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 900;
+    color: var(--ink);
+    text-align: center;
+    padding-bottom: 4px;
+    border-bottom: 2px solid rgba(78, 46, 109, 0.22);
+  }
+
+  .room-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .room-tab-btn {
+    cursor: pointer;
+    padding: 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--ink);
+    background: linear-gradient(180deg, #ffffff 0%, #f1defa 100%);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 0 2px 0 var(--ink);
+    line-height: 1.05;
+  }
+
+  .room-tab-btn .tab-ic {
+    font-size: 16px;
+  }
+
+  .room-tab-btn.active {
+    background: linear-gradient(180deg, #fff9c4 0%, #ffd24c 58%, #eba018 100%);
+    box-shadow: inset 0 2px 1px #ffffff, 0 2px 0 var(--ink);
+  }
+
+  .room-tab-btn.touched::after {
+    content: "★";
+    font-size: 9px;
+    color: #d97c00;
+  }
+
+  .room-options-grid {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-content: start;
+    padding: 2px;
+  }
+
+  .room-opt-btn {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8eefb 100%);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: inset 0 -3px 4px rgba(150, 100, 180, 0.25), 0 3px 0 var(--ink);
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .room-opt-btn.selected {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffe588 100%);
+    box-shadow: 0 0 0 2.5px var(--rose), 0 3px 0 var(--ink);
+  }
+
+  .room-opt-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+
+  .room-opt-btn canvas {
+    width: 58px;
+    height: 44px;
+    border-radius: 6px;
+  }
+
+  .room-panel-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 4px;
+    border-top: 2px solid rgba(78, 46, 109, 0.18);
+  }
+
+  /* ================= SCREEN 4C: GRAND FASHION SHOWCASE ================= */
+  .showcase-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 16px 14px;
+    pointer-events: none;
+  }
+
+  .showcase-top-banner {
+    align-self: center;
+    padding: 7px 22px;
+    background: linear-gradient(180deg, rgba(84, 30, 138, 0.94), rgba(38, 12, 74, 0.96));
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 2.5px var(--gold), 0 8px 18px rgba(0, 0, 0, 0.5);
+    text-align: center;
+  }
+
+  .showcase-top-banner h2 {
+    margin: 0;
+    font-size: clamp(17px, 2.5vw, 26px);
+    font-weight: 900;
+    background: linear-gradient(180deg, #fffdf0 0%, #ffe066 55%, #f09e24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 var(--ink));
+  }
+
+  .showcase-sub {
+    font-size: clamp(11px, 1.4vw, 14px);
+    font-weight: 800;
+    color: #ffd0ec;
+    text-shadow: 0 1px 2px var(--ink);
+  }
+
+  .showcase-cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: min(96%, 760px);
+    align-self: center;
+    margin-bottom: auto;
+    margin-top: 10px;
+  }
+
+  .showcase-muse-card {
+    background: linear-gradient(180deg, rgba(62, 24, 114, 0.92), rgba(28, 10, 56, 0.95));
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 2px rgba(255, 224, 102, 0.7), 0 8px 18px rgba(0, 0, 0, 0.5);
+    padding: 8px 10px;
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 1.3, 0.3, 1);
+    position: relative;
+  }
+
+  .showcase-muse-card.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .showcase-muse-card.winner {
+    box-shadow: inset 0 0 0 3px #ffe266, 0 0 22px rgba(255, 224, 102, 0.8), 0 8px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .showcase-badge {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #fff9c4, #ffd24c);
+    color: var(--ink);
+  }
+
+  .showcase-muse-name {
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-weight: 900;
+    color: var(--gold-hi);
+    text-shadow: 0 2px 0 var(--ink);
+    margin-top: 3px;
+  }
+
+  .showcase-total {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(180deg, #fffdf0 0%, #ffe066 55%, #f09e24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 var(--ink));
+  }
+
+  .showcase-mini-stats {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffe8f6;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .showcase-hs-pill {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ff99d0, #e03e8c);
+    border: 1.5px solid var(--ink);
+    font-size: 10px;
+    font-weight: 900;
+    color: #fff;
+    animation: finishPulse 1.5s infinite;
+  }
+
+  .showcase-bottom-hud {
+    pointer-events: auto;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: linear-gradient(180deg, rgba(64, 28, 108, 0.93), rgba(30, 12, 58, 0.96));
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 2px var(--gold), 0 8px 18px rgba(0, 0, 0, 0.5);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ================= SCREEN 4D: HIGH SCORE INITIALS & LEADERBOARD ================= */
+  .lb-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 14px;
+    overflow-y: auto;
+    gap: 10px;
+  }
+
+  .lb-header {
+    text-align: center;
+    padding: 7px 24px;
+    background: linear-gradient(180deg, rgba(84, 30, 138, 0.94), rgba(38, 12, 74, 0.96));
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 2.5px var(--gold), 0 8px 18px rgba(0, 0, 0, 0.5);
+  }
+
+  .lb-header h2 {
+    margin: 0;
+    font-size: clamp(18px, 2.8vw, 30px);
+    font-weight: 900;
+    background: linear-gradient(180deg, #fffdf0 0%, #ffe066 55%, #f09e24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 var(--ink));
+  }
+
+  .lb-initials-card {
+    width: min(94%, 560px);
+    padding: 14px 18px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(96, 36, 152, 0.96), rgba(44, 15, 86, 0.97));
+    border: 3.5px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 3px var(--gold), 0 0 26px rgba(255, 224, 102, 0.55), 0 12px 26px rgba(0, 0, 0, 0.6);
+    color: #fff;
+  }
+
+  .lb-initials-card h3 {
+    margin: 0 0 4px;
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: #ffe266;
+    text-shadow: 0 2px 0 var(--ink);
+  }
+
+  .lb-qualifying-text {
+    font-size: clamp(12px, 1.5vw, 14px);
+    font-weight: 800;
+    color: #ffd6ee;
+    margin-bottom: 10px;
+  }
+
+  .lb-initials-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  #lb-initials-input {
+    width: 155px;
+    padding: 8px 12px;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: "Trebuchet MS", "Verdana", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #ffffff 0%, #fff4cc 100%);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: inset 0 3px 6px rgba(80, 40, 120, 0.2), 0 0 0 2.5px var(--gold);
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .lb-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: min(98%, 940px);
+    flex: 1;
+    align-items: start;
+  }
+
+  .lb-muse-board {
+    background: linear-gradient(180deg, rgba(64, 26, 118, 0.93), rgba(28, 11, 58, 0.96));
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 2.5px var(--gold), 0 10px 22px rgba(0, 0, 0, 0.5);
+    padding: 10px 12px;
+    color: #fff;
+  }
+
+  .lb-muse-title {
+    text-align: center;
+    font-size: clamp(15px, 1.9vw, 19px);
+    font-weight: 900;
+    color: var(--gold-hi);
+    text-shadow: 0 2px 0 var(--ink);
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+    border-bottom: 2px solid rgba(255, 224, 102, 0.35);
+  }
+
+  .lb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .lb-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 9px;
+    border-radius: 10px;
+    background: rgba(20, 7, 44, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    font-weight: 900;
+    font-size: clamp(12px, 1.4vw, 14px);
+  }
+
+  .lb-entry.rank-1 {
+    background: linear-gradient(90deg, rgba(255, 210, 76, 0.3), rgba(255, 133, 192, 0.18));
+    border-color: rgba(255, 224, 102, 0.7);
+  }
+
+  .lb-entry.just-added {
+    background: linear-gradient(90deg, rgba(255, 117, 181, 0.55), rgba(255, 224, 102, 0.45));
+    border-color: #fff6a8;
+    box-shadow: 0 0 12px rgba(255, 224, 102, 0.6);
+  }
+
+  .lb-rank {
+    width: 28px;
+    color: #ffe266;
+  }
+
+  .lb-init {
+    flex: 1;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 1px 2px var(--ink);
+  }
+
+  .lb-pts {
+    color: #a8ffdf;
+  }
+
+  .lb-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: linear-gradient(180deg, rgba(64, 28, 108, 0.93), rgba(30, 12, 58, 0.96));
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 2px var(--gold), 0 8px 18px rgba(0, 0, 0, 0.5);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  @media (max-width: 740px) {
+    #screen-room { flex-direction: column; }
+    .room-controls-col { width: 100%; max-height: 44%; }
+    .lb-columns { grid-template-columns: 1fr; }
+    .showcase-cards-row { gap: 6px; }
   }
 
   .full-stage-canvas {
@@ -1061,6 +1696,8 @@
     <div class="title-footer">
       <button class="mini-btn" id="btn-replay-intro">🎬 Replay Intro</button>
       <button class="mini-btn" id="btn-visit-house-early" style="display:none;">🏛️ Visit Dreamhouse</button>
+      <button class="mini-btn" id="btn-showcase-early" style="display:none;">👑 Fashion Showcase</button>
+      <button class="mini-btn" id="btn-leaderboard-title">🏆 Leaderboard</button>
       <button class="mini-btn" id="btn-credits-early" style="display:none;">🌟 Credits</button>
     </div>
   </section>
@@ -1135,7 +1772,7 @@
     </nav>
   </section>
 
-  <!-- SCREEN 3: N64 PEDESTAL REVEAL & GLITTER SPIN TRANSFORMATION -->
+  <!-- SCREEN 3: N64 PEDESTAL REVEAL, GLITTER SPIN & SPA SCORE -->
   <section class="screen" id="screen-reveal">
     <canvas id="reveal-canvas" class="full-stage-canvas" width="480" height="320"></canvas>
 
@@ -1144,21 +1781,110 @@
       <ul id="reveal-list-items"></ul>
     </div>
 
+    <div id="reveal-score-card">
+      <div class="score-card-header">★ Spa Readiness Score ★</div>
+      <div class="score-big-num" id="reveal-score-num">0 / 100</div>
+      <div class="score-stars-row" id="reveal-score-stars">★★★★★</div>
+      <div class="score-rank-label" id="reveal-score-rank">Radiant Star!</div>
+      <div class="score-breakdown" id="reveal-score-breakdown"></div>
+    </div>
+
     <div class="reveal-banner" id="reveal-banner">
       <span id="reveal-banner-text">Step onto the Spa Pedestal...</span>
-      <button class="big-action-btn" id="btn-to-dreamhouse" style="display:none;">To Dreamhouse! ✨</button>
+      <button class="big-action-btn" id="btn-to-dreamhouse" style="display:none;">🏛️ To Dreamhouse! ✨</button>
     </div>
   </section>
 
-  <!-- SCREEN 4: FINAL N64 CORINTHIAN DREAMHOUSE SCENE WITH ALL 3 MUSES -->
+  <!-- SCREEN 4: INTERACTIVE N64 CORINTHIAN DREAMHOUSE SCENE WITH ALL 3 MUSES -->
   <section class="screen" id="screen-dreamhouse">
     <canvas id="dreamhouse-canvas" class="full-stage-canvas" width="480" height="320"></canvas>
 
+    <div class="dreamhouse-top-tip" id="dreamhouse-top-tip">✨ Click any Muse in the Dreamhouse to visit &amp; decorate her room! ✨</div>
+
     <div class="dreamhouse-hud">
-      <span class="dreamhouse-title" id="dreamhouse-title">🏛️ The Three Muses' Dreamhouse! ✨</span>
-      <button class="big-action-btn" id="btn-to-credits">🎬 Credits ✨</button>
+      <span class="dreamhouse-title" id="dreamhouse-title">🏛️ The Three Muses' Dreamhouse!</span>
+      <button class="big-action-btn" id="btn-to-showcase">👑 Fashion Showcase! ✨</button>
+      <button class="mini-btn" id="btn-play-again-house">💅 Pamper Doll</button>
       <button class="mini-btn" id="btn-replay-spin">✨ Replay Spin</button>
-      <button class="mini-btn" id="btn-play-again-house">Pick Doll</button>
+      <button class="mini-btn" id="btn-to-credits">🎬 Credits</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4B: MUSE BEDROOM DECORATOR -->
+  <section class="screen" id="screen-room">
+    <div class="room-stage-col">
+      <div class="room-canvas-frame">
+        <canvas id="room-canvas" width="426" height="320"></canvas>
+        <div class="room-score-pill" id="room-score-pill">Room Score: 15 / 100</div>
+      </div>
+      <div class="room-bottom-bar">
+        <span class="room-caption" id="room-caption">Decorate Melete's room with walls, lamps, beds &amp; carpet!</span>
+        <button class="mini-btn" id="btn-room-pamper">💅 Spa Salon</button>
+        <button class="big-action-btn" id="btn-room-back-house">🏛️ Dreamhouse</button>
+      </div>
+    </div>
+
+    <aside class="room-controls-col" aria-label="Room Decorator Controls">
+      <div class="room-panel-title" id="room-panel-title">🛏️ Melete's Room</div>
+      <div class="room-tabs" id="room-tabs">
+        <button type="button" class="room-tab-btn active" data-room-tab="wall"><span class="tab-ic">🎨</span>Wall</button>
+        <button type="button" class="room-tab-btn" data-room-tab="lamp"><span class="tab-ic">💡</span>Lamp</button>
+        <button type="button" class="room-tab-btn" data-room-tab="bedDesign"><span class="tab-ic">🛏️</span>Bed</button>
+        <button type="button" class="room-tab-btn" data-room-tab="bedColor"><span class="tab-ic">🎀</span>Bedding</button>
+        <button type="button" class="room-tab-btn" data-room-tab="carpet"><span class="tab-ic">🧶</span>Carpet</button>
+      </div>
+      <div class="room-options-grid" id="room-options-grid"></div>
+      <div class="room-panel-actions">
+        <button class="big-action-btn" id="btn-room-to-showcase" style="width:100%;">👑 Grand Fashion Showcase! ✨</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- SCREEN 4C: GRAND FASHION SHOWCASE -->
+  <section class="screen" id="screen-showcase">
+    <canvas id="showcase-canvas" class="full-stage-canvas" width="480" height="320"></canvas>
+
+    <div class="showcase-overlay">
+      <div class="showcase-top-banner">
+        <h2 id="showcase-title">👑 Grand Muse Fashion Showcase 👑</h2>
+        <div class="showcase-sub" id="showcase-sub">Presenting the Three Muses on the Golden Runway!</div>
+      </div>
+
+      <div class="showcase-cards-row" id="showcase-cards-row"></div>
+
+      <div class="showcase-bottom-hud">
+        <button class="mini-btn" id="btn-showcase-skip">⏩ Reveal All Scores</button>
+        <button class="big-action-btn" id="btn-showcase-leaderboard" style="display:none;">🏆 High Scores &amp; Leaderboard! ✨</button>
+        <button class="mini-btn" id="btn-showcase-house">🏛️ Dreamhouse</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4D: HIGH SCORE INITIALS & LEADERBOARD -->
+  <section class="screen" id="screen-leaderboard">
+    <canvas id="leaderboard-canvas" class="full-stage-canvas" width="480" height="320"></canvas>
+
+    <div class="lb-overlay">
+      <div class="lb-header">
+        <h2>🏆 Muse Fashion Hall of Fame 🏆</h2>
+      </div>
+
+      <div class="lb-initials-card" id="lb-initials-card" style="display:none;">
+        <h3>✨ NEW HIGH SCORE! ✨</h3>
+        <div class="lb-qualifying-text" id="lb-qualifying-text">Enter your initials (up to 4 letters)!</div>
+        <div class="lb-initials-row">
+          <input type="text" id="lb-initials-input" maxlength="4" autocomplete="off" spellcheck="false" placeholder="HANA" aria-label="Enter up to 4 letter initials">
+          <button class="big-action-btn" id="btn-lb-save">Save Initials! ★</button>
+        </div>
+      </div>
+
+      <div class="lb-columns" id="lb-columns"></div>
+
+      <div class="lb-actions">
+        <button class="big-action-btn" id="btn-lb-credits">🎬 Ending Credits ✨</button>
+        <button class="mini-btn" id="btn-lb-dreamhouse">🏛️ Dreamhouse</button>
+        <button class="mini-btn" id="btn-lb-new-game">✨ Play Again</button>
+      </div>
     </div>
   </section>
 
@@ -1290,6 +2016,48 @@
     outfit:     { label: 'Change Outfit', hasOptions: true  }
   };
 
+  const ROOM_WALLS = [
+    { id: 'lavender',    name: 'Lavender Silk', top: '#e7d4ff', bot: '#f8f0ff', stripe: '#ddc2ff', trim: '#a478d6', family: 'royal' },
+    { id: 'rose',        name: 'Rose Petal',    top: '#ffd4ea', bot: '#fff0f8', stripe: '#ffc0e0', trim: '#d96ba4', family: 'warm'  },
+    { id: 'sky',         name: 'Cloud Sky',     top: '#c7ecff', bot: '#eefaff', stripe: '#b0e2ff', trim: '#5faae0', family: 'cool'  },
+    { id: 'mint',        name: 'Mint Garden',   top: '#c9fae5', bot: '#edfff7', stripe: '#b2f2d6', trim: '#4cb88c', family: 'cool'  },
+    { id: 'buttercream', name: 'Golden Sun',    top: '#fff0bd', bot: '#fffbe6', stripe: '#ffe499', trim: '#d6a032', family: 'warm'  },
+    { id: 'velvet',      name: 'Starry Velvet', top: '#58308c', bot: '#8652bd', stripe: '#4b267a', trim: '#f5c23b', family: 'royal' }
+  ];
+
+  const ROOM_LAMPS = [
+    { id: 'crystal', name: 'Crystal Shade',  glow: 'rgba(255, 246, 200, 0.56)', shade: '#fff4fa', accent: '#ffd24c', theme: 'canopy'  },
+    { id: 'moon',    name: 'Starlight Moon', glow: 'rgba(180, 224, 255, 0.58)', shade: '#b8e4ff', accent: '#ffe878', theme: 'cloud'   },
+    { id: 'rose',    name: 'Rose Blossom',   glow: 'rgba(255, 198, 226, 0.56)', shade: '#ff8cc4', accent: '#ffdbec', theme: 'sleigh'  },
+    { id: 'torch',   name: 'Grecian Urn',    glow: 'rgba(255, 226, 150, 0.60)', shade: '#ffd24c', accent: '#fff9cc', theme: 'grecian' },
+    { id: 'fairy',   name: 'Fairy Lantern',  glow: 'rgba(176, 255, 226, 0.56)', shade: '#8ff5cf', accent: '#fff6b0', theme: 'canopy'  }
+  ];
+
+  const ROOM_BED_DESIGNS = [
+    { id: 'canopy',  name: 'Royal Canopy'    },
+    { id: 'sleigh',  name: 'Princess Sleigh' },
+    { id: 'cloud',   name: 'Pearl Shell'     },
+    { id: 'grecian', name: 'Grecian Pillar'  }
+  ];
+
+  const ROOM_BED_COLORS = [
+    { id: 'blush',    name: 'Blush Pink',     hi: '#ffe3f2', base: '#ff85c0', shadow: '#c94284', trim: '#fff5b8', family: 'warm'  },
+    { id: 'lavender', name: 'Royal Violet',   hi: '#efe0ff', base: '#b380f2', shadow: '#7342b8', trim: '#ffe266', family: 'royal' },
+    { id: 'sky',      name: 'Sky Satin',      hi: '#ddf5ff', base: '#6bc4ff', shadow: '#2b7ec4', trim: '#ffffff', family: 'cool'  },
+    { id: 'emerald',  name: 'Mint Emerald',   hi: '#d8fff0', base: '#54d9a8', shadow: '#238c68', trim: '#ffb3d6', family: 'cool'  },
+    { id: 'gold',     name: 'Champagne Gold', hi: '#fffbe0', base: '#f7c952', shadow: '#ba7e14', trim: '#ffffff', family: 'warm'  },
+    { id: 'ivory',    name: 'Pearl Ivory',    hi: '#ffffff', base: '#fff2e6', shadow: '#d1b59c', trim: '#f5c23b', family: 'royal' }
+  ];
+
+  const ROOM_CARPETS = [
+    { id: 'roseOval',  name: 'Rose Velvet',    base: '#ff8cc4', inner: '#ffc7e2', border: '#c94284', pattern: 'oval',    family: 'warm'  },
+    { id: 'starlight', name: 'Starlight Rug',  base: '#6a52bd', inner: '#9278e6', border: '#ffd24c', pattern: 'stars',   family: 'royal' },
+    { id: 'meadow',    name: 'Mint Floral',    base: '#64d9ab', inner: '#b5f7dc', border: '#2d8f6b', pattern: 'floral',  family: 'cool'  },
+    { id: 'sunburst',  name: 'Golden Sun',     base: '#f7c443', inner: '#fff2b0', border: '#bd7a10', pattern: 'sun',     family: 'warm'  },
+    { id: 'heart',     name: 'Lavender Heart', base: '#ba85f5', inner: '#e5ccff', border: '#7642b8', pattern: 'heart',   family: 'royal' },
+    { id: 'cloud',     name: 'Sky Pastel',     base: '#70ccff', inner: '#d4f2ff', border: '#2e80bd', pattern: 'stripes', family: 'cool'  }
+  ];
+
   function createEmptyDollState() {
     return {
       washedHair: false,
@@ -1303,11 +2071,21 @@
     };
   }
 
+  function createDefaultRoomState(museId) {
+    if (museId === 'melete') {
+      return { wall: 'lavender', lamp: 'torch', bedDesign: 'grecian', bedColor: 'lavender', carpet: 'heart', touched: { wall: false, lamp: false, bedDesign: false, bedColor: false, carpet: false } };
+    }
+    if (museId === 'aoide') {
+      return { wall: 'rose', lamp: 'crystal', bedDesign: 'canopy', bedColor: 'blush', carpet: 'roseOval', touched: { wall: false, lamp: false, bedDesign: false, bedColor: false, carpet: false } };
+    }
+    return { wall: 'mint', lamp: 'fairy', bedDesign: 'cloud', bedColor: 'emerald', carpet: 'meadow', touched: { wall: false, lamp: false, bedDesign: false, bedColor: false, carpet: false } };
+  }
+
   /* =========================================================================
-     2. SESSION STATE
+     2. SESSION STATE, SCORING ENGINE & PERSISTENT LEADERBOARD
      ========================================================================= */
   const session = {
-    screen: 'intro', // 'intro' | 'title' | 'spa' | 'reveal' | 'dreamhouse' | 'credits'
+    screen: 'intro', // 'intro' | 'title' | 'spa' | 'reveal' | 'dreamhouse' | 'room' | 'showcase' | 'leaderboard' | 'credits'
     introStartTime: performance.now(),
     introFinished: false,
     selectedMuse: 'melete',
@@ -1316,14 +2094,268 @@
       aoide:  createEmptyDollState(),
       mneme:  createEmptyDollState()
     },
+    roomStates: {
+      melete: createDefaultRoomState('melete'),
+      aoide:  createDefaultRoomState('aoide'),
+      mneme:  createDefaultRoomState('mneme')
+    },
     completedMuses: { melete: false, aoide: false, mneme: false },
     activeAnim: null,
     reveal: null,
     dreamhouseEnterTime: 0,
     dreamhouseAutoCredits: false,
+    dreamhouseHoverMuse: null,
+    roomTab: 'wall',
+    roomSparkleTime: 0,
+    showcase: null,
+    leaderboardPending: null,
+    leaderboardJustAdded: {},
     creditsEnterTime: 0,
     soundOn: true
   };
+
+  /* ---- SCORING ENGINE ---- */
+  function calculateSpaScore(museId) {
+    const st = session.dollStates[museId];
+    const order = st.activities.map(a => a.key);
+    const uniqueCount = order.length;
+
+    // 1. Treatments Completed (up to 75 pts: 10 each + 5 Full Spa bonus)
+    let treatmentsPts = uniqueCount * 10;
+    if (uniqueCount >= 7) treatmentsPts += 5;
+
+    // 2. Smart Spa Order Bonus (up to 12 pts)
+    let orderPts = 0;
+    const idxOf = k => order.indexOf(k);
+    if (idxOf('washHair') !== -1 && idxOf('blowdry') !== -1 && idxOf('washHair') < idxOf('blowdry')) orderPts += 4;
+    if (idxOf('washFace') !== -1 && idxOf('moisturize') !== -1 && idxOf('washFace') < idxOf('moisturize')) orderPts += 4;
+    if (idxOf('moisturize') !== -1 && idxOf('makeup') !== -1 && idxOf('moisturize') < idxOf('makeup')) orderPts += 4;
+
+    // 3. Glam & Muse Harmony Bonus (up to 13 pts)
+    let harmonyPts = 0;
+    const outfitMakeupPairs = {
+      grecian:   ['gold', 'rose'],
+      ballgown:  ['rose', 'violet'],
+      starlight: ['violet', 'fairy'],
+      garden:    ['fairy', 'gold']
+    };
+    const outfitNailPairs = {
+      grecian:   ['gold', 'pink'],
+      ballgown:  ['pink', 'ruby'],
+      starlight: ['violet', 'sky'],
+      garden:    ['mint', 'pink']
+    };
+    if (st.outfit && st.makeup) {
+      harmonyPts += (outfitMakeupPairs[st.outfit] || []).includes(st.makeup) ? 4 : 2;
+    }
+    if (st.outfit && st.nailColor) {
+      harmonyPts += (outfitNailPairs[st.outfit] || []).includes(st.nailColor) ? 4 : 2;
+    }
+
+    const museAffinities = {
+      melete: { hair: ['braids', 'waves'], outfit: ['grecian', 'starlight'], nail: ['violet', 'gold'] },
+      aoide:  { hair: ['waves', 'curls'],  outfit: ['ballgown', 'grecian'],  nail: ['pink', 'gold'] },
+      mneme:  { hair: ['curls', 'ponytail'], outfit: ['garden', 'ballgown'], nail: ['mint', 'ruby'] }
+    };
+    const aff = museAffinities[museId];
+    let affHits = 0;
+    if (aff.hair.includes(st.hairstyle)) affHits++;
+    if (aff.outfit.includes(st.outfit)) affHits++;
+    if (aff.nail.includes(st.nailColor)) affHits++;
+    if (affHits >= 2) harmonyPts += 5;
+    else if (affHits === 1) harmonyPts += 3;
+    else if (st.outfit || st.hairstyle !== 'tousled') harmonyPts += 2;
+
+    const total = Math.min(100, treatmentsPts + orderPts + harmonyPts);
+    const stars = total >= 88 ? 5 : total >= 72 ? 4 : total >= 54 ? 3 : total >= 32 ? 2 : 1;
+    const rank =
+      total >= 95 ? 'Supreme Muse!' :
+      total >= 85 ? 'Radiant Star!' :
+      total >= 70 ? 'Lovely Glow!' :
+      total >= 50 ? 'Sweet & Fresh!' :
+      'Cute Start!';
+
+    return {
+      total,
+      stars,
+      rank,
+      treatmentsPts,
+      orderPts,
+      harmonyPts
+    };
+  }
+
+  function calculateRoomScore(museId) {
+    const rm = session.roomStates[museId];
+    const touchedKeys = Object.keys(rm.touched).filter(k => rm.touched[k]);
+    const touchedCount = touchedKeys.length;
+    if (touchedCount === 0) {
+      return { total: 15, customized: 0, harmonyPts: 0 };
+    }
+    const base = 15 + touchedCount * 12; // up to 75
+    const wallObj = ROOM_WALLS.find(x => x.id === rm.wall) || ROOM_WALLS[0];
+    const lampObj = ROOM_LAMPS.find(x => x.id === rm.lamp) || ROOM_LAMPS[0];
+    const bedColObj = ROOM_BED_COLORS.find(x => x.id === rm.bedColor) || ROOM_BED_COLORS[0];
+    const carpObj = ROOM_CARPETS.find(x => x.id === rm.carpet) || ROOM_CARPETS[0];
+
+    let harmonyPts = 0;
+    // Wall + Carpet harmony (up to 9)
+    if (wallObj.family === carpObj.family) harmonyPts += 9;
+    else harmonyPts += 6;
+    // Bed color + Wall/Carpet coordination (up to 8)
+    if (bedColObj.family === wallObj.family || bedColObj.family === carpObj.family) harmonyPts += 8;
+    else harmonyPts += 5;
+    // Lamp + Bed architecture theme bonus (up to 8)
+    if (lampObj.theme === rm.bedDesign) harmonyPts += 8;
+    else harmonyPts += 5;
+
+    // Scale harmony proportionally by how much of the room was customized
+    const scaledHarmony = Math.round(harmonyPts * (touchedCount / 5));
+    const total = Math.min(100, base + scaledHarmony);
+    return { total, customized: touchedCount, harmonyPts: scaledHarmony };
+  }
+
+  function calculateRunwayScore(museId) {
+    const st = session.dollStates[museId];
+    const rm = session.roomStates[museId];
+    const spa = calculateSpaScore(museId);
+    const room = calculateRoomScore(museId);
+
+    // If doll hasn't been prepared at all and room untouched, low starter score
+    if (st.activities.length === 0 && room.customized === 0) {
+      return 10;
+    }
+
+    let presence = 0;
+    if (st.outfit) presence += 12;
+    if (st.hairstyle !== 'tousled') presence += 10;
+    if (st.makeup) presence += 10;
+    if (st.nailColor) presence += 8;
+
+    let glow = 0;
+    if (st.washedHair) glow += 7;
+    if (st.washedFace) glow += 6;
+    if (st.moisturized) glow += 7;
+
+    // Room-to-runway lifestyle synergy (up to 25)
+    const outfitFam = { grecian: 'warm', ballgown: 'warm', starlight: 'royal', garden: 'cool' }[st.outfit] || 'royal';
+    const wallObj = ROOM_WALLS.find(x => x.id === rm.wall) || ROOM_WALLS[0];
+    const bedColObj = ROOM_BED_COLORS.find(x => x.id === rm.bedColor) || ROOM_BED_COLORS[0];
+    let lifestyle = Math.round((room.total / 100) * 16);
+    if (st.outfit && (wallObj.family === outfitFam || bedColObj.family === outfitFam)) lifestyle += 9;
+    else if (st.outfit) lifestyle += 5;
+
+    // Audience Star Power (up to 15)
+    const starPower = Math.min(15, Math.round((spa.total + room.total) / 13.3));
+    return Math.min(100, presence + glow + lifestyle + starPower);
+  }
+
+  function calculateOverallMuseScore(museId) {
+    const spa = calculateSpaScore(museId);
+    const room = calculateRoomScore(museId);
+    const runway = calculateRunwayScore(museId);
+    const overall = spa.total + room.total + runway; // out of 300
+    const title =
+      overall >= 275 ? '👑 Divine Fashion Icon!' :
+      overall >= 240 ? '✨ Radiant Muse Queen!' :
+      overall >= 195 ? '💖 Starlight Stylist!' :
+      overall >= 130 ? '🌸 Charming Debut!' :
+      '🌟 Cozy Muse!';
+    return {
+      museId,
+      spa: spa.total,
+      room: room.total,
+      runway,
+      overall,
+      title,
+      participated: session.dollStates[museId].activities.length > 0 || room.customized > 0
+    };
+  }
+
+  /* ---- PERSISTENT LEADERBOARD STORE (Top 5 per Muse) ---- */
+  const LeaderboardStore = (() => {
+    const KEY = 'hannah_doll_spa_leaderboard_v1';
+    const DEFAULT_BOARDS = {
+      melete: [
+        { initials: 'PEN',  score: 248 },
+        { initials: 'DAD',  score: 222 },
+        { initials: 'MUSE', score: 196 },
+        { initials: 'STAR', score: 168 },
+        { initials: 'LYRA', score: 135 }
+      ],
+      aoide: [
+        { initials: 'SONG', score: 250 },
+        { initials: 'PEN',  score: 224 },
+        { initials: 'DAD',  score: 198 },
+        { initials: 'GLAM', score: 170 },
+        { initials: 'ROSE', score: 138 }
+      ],
+      mneme: [
+        { initials: 'MINT', score: 246 },
+        { initials: 'DAD',  score: 220 },
+        { initials: 'PEN',  score: 194 },
+        { initials: 'FAUN', score: 164 },
+        { initials: 'GEM',  score: 132 }
+      ]
+    };
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_BOARDS));
+        const parsed = JSON.parse(raw);
+        const out = {};
+        MUSE_ORDER.forEach(id => {
+          out[id] = Array.isArray(parsed[id]) && parsed[id].length
+            ? parsed[id].slice(0, 5)
+            : DEFAULT_BOARDS[id].map(e => ({ ...e }));
+        });
+        return out;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_BOARDS));
+      }
+    }
+
+    function save(boards) {
+      try { localStorage.setItem(KEY, JSON.stringify(boards)); } catch (e) {}
+    }
+
+    function getQualifyingRank(museId, score) {
+      if (score <= 0) return -1;
+      const list = load()[museId];
+      for (let i = 0; i < 5; i++) {
+        if (!list[i] || score > list[i].score) return i + 1;
+      }
+      return -1;
+    }
+
+    function recordScores(initials, entriesByMuse) {
+      const clean = (initials || 'HANA').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4) || 'HANA';
+      const boards = load();
+      const addedInfo = {};
+      MUSE_ORDER.forEach(id => {
+        const sc = entriesByMuse[id];
+        if (typeof sc === 'number' && sc > 0) {
+          const rank = getQualifyingRank(id, sc);
+          if (rank !== -1) {
+            const stamp = Date.now() + Math.random();
+            boards[id].push({ initials: clean, score: sc, _id: stamp });
+            boards[id].sort((a, b) => b.score - a.score);
+            boards[id] = boards[id].slice(0, 5);
+            const idx = boards[id].findIndex(e => e._id === stamp);
+            if (idx !== -1) {
+              delete boards[id][idx]._id;
+              addedInfo[id] = idx;
+            }
+          }
+        }
+      });
+      save(boards);
+      return { boards, addedInfo, clean };
+    }
+
+    return { load, getQualifyingRank, recordScores };
+  })();
 
   // Preload embedded classical oil-painting portrait of Hannah Lewis (zero external files!)
   const HANNAH_PORTRAIT_IMG = new Image();
@@ -2899,75 +3931,389 @@
       return;
     }
 
-    // ---- SET PIECE 6: NAIL COLOR (Close-Up 3D Manicure Salon Pillow!) ----
+    // ---- SET PIECE 6: NAIL COLOR (Elegant Realistic Sculpted Hand & Luxury Manicure!) ----
     if (anim.type === 'nails') {
       const muse = MUSES[museId];
       const nail = anim.variant;
-      // Soft rose satin tabletop
-      const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#fce0f5'); bg.addColorStop(1, '#ecc2ea');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-
-      // Plush 3D Velvet Manicure Pillow
-      G64.ellipse(ctx, w / 2, 344, 232, 96, G64.sphereGrad(ctx, w / 2 - 20, 310, 220, '#ffe3f2', '#ff8ec5', '#ba3b7d'), '#3d1c4d', 3.5);
-      G64.ellipse(ctx, w / 2, 332, 185, 62, 'rgba(255, 255, 255, 0.22)');
-
-      // Graceful 3D-shaded Hand & 5 Fingers
       const sk = muse.skin;
       const out = sk.outline;
-      G64.roundRect(ctx, 232, 330, 178, 152, 24);
-      ctx.fillStyle = G64.cylGrad(ctx, 232, 178, sk.shadow, sk.base, sk.light);
-      ctx.fill(); ctx.strokeStyle = out; ctx.lineWidth = 3; ctx.stroke();
 
+      // Soft luxury silk salon tabletop & warm sunlit bokeh backdrop
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0.00, '#f7d8f0');
+      bg.addColorStop(0.45, '#fdeaf8');
+      bg.addColorStop(1.00, '#e8bee2');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      // Soft ambient bokeh orbs in upper salon background
+      for (let i = 0; i < 9; i++) {
+        const bx0 = 55 + i * 70 + Math.sin(t * 0.8 + i) * 12;
+        const by0 = 48 + (i % 3) * 32;
+        const br = 22 + (i % 3) * 10;
+        const bok = ctx.createRadialGradient(bx0, by0, 2, bx0, by0, br);
+        bok.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+        bok.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = bok;
+        ctx.beginPath(); ctx.arc(bx0, by0, br, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Plush tufted velvet manicure bolster cushion
+      ctx.save();
+      // Cushion cast shadow on silk table
+      G64.ellipse(ctx, 306, 404, 224, 68, 'rgba(72, 24, 78, 0.22)');
+      // Main velvet pillow body
+      G64.ellipse(ctx, 304, 376, 218, 86, G64.sphereGrad(ctx, 272, 336, 218, '#ffe8f5', '#f58ec2', '#ad3372'), '#4a1d4f', 2.8);
+      // Silk gold piping seam around bolster
+      ctx.strokeStyle = 'rgba(255, 232, 165, 0.65)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(304, 374, 206, 76, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      // Soft velvet sheen & subtle tufting dimples
+      G64.ellipse(ctx, 290, 354, 160, 44, 'rgba(255, 255, 255, 0.16)');
+      [[152, 378], [456, 378], [188, 332], [420, 332]].forEach(([dx, dy]) => {
+        G64.ellipse(ctx, dx, dy, 6, 4, 'rgba(130, 32, 82, 0.32)');
+        G64.ellipse(ctx, dx, dy - 1, 3.2, 2.2, '#ffe8a8');
+      });
+      ctx.restore();
+
+      // Soft contact shadow of hand & wrist on velvet cushion
+      ctx.save();
+      ctx.fillStyle = 'rgba(82, 22, 66, 0.25)';
+      ctx.beginPath();
+      ctx.ellipse(314, 368, 96, 62, -0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Finger anatomical definitions (graceful natural fan & taper!)
       const fingers = [
-        { x: 202, y: 248, w: 34, h: 98  },
-        { x: 244, y: 174, w: 34, h: 172 },
-        { x: 298, y: 152, w: 38, h: 194 },
-        { x: 352, y: 174, w: 34, h: 172 },
-        { x: 402, y: 208, w: 32, h: 138 }
+        { name: 'thumb',  bx: 230, by: 360, len: 92,  bw: 31, tw: 21.5, ang: -0.58, curve:  0.14 },
+        { name: 'index',  bx: 256, by: 294, len: 124, bw: 24.5, tw: 17, ang: -0.15, curve:  0.04 },
+        { name: 'middle', bx: 297, by: 280, len: 140, bw: 25.5, tw: 17.5, ang: -0.02, curve: 0.00 },
+        { name: 'ring',   bx: 339, by: 289, len: 127, bw: 23.5, tw: 16.5, ang:  0.11, curve: -0.04, ring: true },
+        { name: 'pinky',  bx: 375, by: 314, len: 96,  bw: 20.5, tw: 14,   ang:  0.25, curve: -0.08 }
       ];
 
-      const paintedCount = Math.min(5, Math.floor(p * 6.2));
-      fingers.forEach((f, idx) => {
-        G64.roundRect(ctx, f.x, f.y, f.w, f.h, 16);
-        ctx.fillStyle = G64.cylGrad(ctx, f.x, f.w, sk.shadow, sk.base, sk.light);
-        ctx.fill(); ctx.strokeStyle = out; ctx.lineWidth = 2.8; ctx.stroke();
+      // Subtle delicate breathing lift of the hand
+      const handLift = Math.sin(t * 2.2) * 1.4;
+      ctx.save();
+      ctx.translate(0, handLift);
 
-        // Glossy 3D Fingernail
+      // 1. Graceful Slender Forearm, Wrist & Sculpted Dorsal Palm (Organic Bezier Silhouette!)
+      ctx.save();
+      ctx.beginPath();
+      // Left wrist edge curving smoothly into the thenar thumb web & index knuckle
+      ctx.moveTo(256, 488);
+      ctx.bezierCurveTo(260, 446, 256, 412, 240, 384);
+      ctx.bezierCurveTo(220, 358, 220, 326, 238, 294);
+      // Graceful curved knuckle arch across index -> middle -> ring -> pinky
+      ctx.bezierCurveTo(268, 274, 336, 274, 378, 304);
+      // Smooth slender ulnar edge down into the right wrist
+      ctx.bezierCurveTo(394, 328, 392, 366, 370, 398);
+      ctx.bezierCurveTo(354, 424, 354, 456, 358, 488);
+      ctx.closePath();
+
+      const palmGrad = ctx.createLinearGradient(228, 340, 392, 375);
+      palmGrad.addColorStop(0.00, sk.shadow);
+      palmGrad.addColorStop(0.24, sk.light);
+      palmGrad.addColorStop(0.58, sk.base);
+      palmGrad.addColorStop(0.88, sk.shadow);
+      palmGrad.addColorStop(1.00, sk.base);
+      ctx.fillStyle = palmGrad;
+      ctx.fill();
+
+      // Soft warm dorsal hand highlight & gentle rosy knuckle warmth
+      const archGlow = ctx.createRadialGradient(294, 342, 8, 302, 350, 74);
+      archGlow.addColorStop(0, 'rgba(255, 250, 244, 0.42)');
+      archGlow.addColorStop(0.65, 'rgba(255, 238, 230, 0.10)');
+      archGlow.addColorStop(1, 'rgba(255, 238, 230, 0)');
+      ctx.fillStyle = archGlow;
+      ctx.fill();
+
+      // Delicate tendon highlight lines on back of hand
+      ctx.strokeStyle = 'rgba(255, 248, 240, 0.34)';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      [[264, 306, 286, 378], [298, 296, 304, 382], [334, 304, 322, 382], [364, 322, 340, 384]].forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      });
+
+      // Soft refined skin-tone contour (softer & more realistic than harsh black!)
+      ctx.strokeStyle = 'rgba(115, 62, 76, 0.65)';
+      ctx.lineWidth = 1.9;
+      ctx.stroke();
+
+      // Dainty Gold & Pearl Spa Bracelet gracefully curving around the slender wrist!
+      ctx.strokeStyle = '#e5b23a';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(255, 424);
+      ctx.quadraticCurveTo(306, 439, 359, 424);
+      ctx.stroke();
+      for (let i = 0; i < 7; i++) {
+        const u = i / 6;
+        const px0 = 262 + u * 90;
+        const py0 = 426 + Math.sin(u * Math.PI) * 9.5;
+        G64.ellipse(ctx, px0, py0, 4.6, 4.4, G64.sphereGrad(ctx, px0 - 1.2, py0 - 1.2, 5, '#ffffff', '#fff2f8', '#d6b4c8'), 'rgba(120, 74, 92, 0.55)', 1);
+      }
+      // Small heart charm hanging at bracelet center
+      G64.heart(ctx, 307, 444, 5.5, muse.accent, '#ffffff');
+      ctx.restore();
+
+      // 2. Render All 5 Graceful Tapered Fingers with Realistic Almond Nails
+      const paintedCount = Math.min(5, Math.floor(p * 6.2));
+      const fingerTips = [];
+
+      fingers.forEach((f, idx) => {
         const isPainted = idx < paintedCount;
-        G64.roundRect(ctx, f.x + 4, f.y - 4, f.w - 8, 28, 10);
-        ctx.fillStyle = isPainted
-          ? G64.cylGrad(ctx, f.x + 4, f.w - 8, nail.dark, nail.color, nail.hi)
-          : '#ffecea';
-        ctx.fill(); ctx.strokeStyle = out; ctx.lineWidth = 2; ctx.stroke();
-        // Specular nail shine
-        G64.ellipse(ctx, f.x + 11, f.y + 8, 3, 8, 'rgba(255,255,255,0.65)');
+        const tipLocalX = f.curve * f.len * 0.45;
+        const tipLocalY = -f.len;
+
+        // Save world tip position for the animated polish brush
+        const cosA = Math.cos(f.ang), sinA = Math.sin(f.ang);
+        const worldTipX = f.bx + tipLocalX * cosA - tipLocalY * sinA;
+        const worldTipY = f.by + tipLocalX * sinA + tipLocalY * cosA + handLift;
+        fingerTips.push({ x: worldTipX, y: worldTipY, ang: f.ang, tw: f.tw });
+
+        ctx.save();
+        ctx.translate(f.bx, f.by);
+        ctx.rotate(f.ang);
+
+        const hb = f.bw / 2;
+        const ht = f.tw / 2;
+        const cxMid = tipLocalX * 0.5;
+
+        // Soft cast shadow beneath finger onto cushion
+        ctx.fillStyle = 'rgba(84, 24, 68, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(-hb + 4, 8);
+        ctx.quadraticCurveTo(-ht + cxMid + 5, -f.len * 0.5, tipLocalX - ht + 4, -f.len + 6);
+        ctx.arc(tipLocalX + 4, -f.len + 6, ht, Math.PI, 0);
+        ctx.quadraticCurveTo(ht + cxMid + 5, -f.len * 0.5, hb + 4, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        // Organic slender tapered finger silhouette (narrower at joints & tip!)
+        ctx.beginPath();
+        ctx.moveTo(-hb, 10);
+        ctx.bezierCurveTo(-hb * 0.96, -f.len * 0.28, -ht * 1.14 + cxMid * 0.6, -f.len * 0.64, tipLocalX - ht, -f.len + 8);
+        ctx.quadraticCurveTo(tipLocalX - ht * 0.95, -f.len - 2, tipLocalX, -f.len - 2.5);
+        ctx.quadraticCurveTo(tipLocalX + ht * 0.95, -f.len - 2, tipLocalX + ht, -f.len + 8);
+        ctx.bezierCurveTo(ht * 1.14 + cxMid * 0.6, -f.len * 0.64, hb * 0.96, -f.len * 0.28, hb, 10);
+        ctx.closePath();
+
+        // Smooth cylindrical realistic skin shading
+        const fGrad = ctx.createLinearGradient(-hb, 0, hb, 0);
+        fGrad.addColorStop(0.00, sk.shadow);
+        fGrad.addColorStop(0.26, sk.light);
+        fGrad.addColorStop(0.62, sk.base);
+        fGrad.addColorStop(0.92, sk.shadow);
+        fGrad.addColorStop(1.00, sk.base);
+        ctx.fillStyle = fGrad;
+        ctx.fill();
+
+        // Subtle rosy fingertip & knuckle blush
+        const tipBlush = ctx.createRadialGradient(tipLocalX, -f.len + 14, 1, tipLocalX, -f.len + 14, ht * 1.45);
+        tipBlush.addColorStop(0, 'rgba(242, 138, 156, 0.22)');
+        tipBlush.addColorStop(1, 'rgba(242, 138, 156, 0)');
+        ctx.fillStyle = tipBlush;
+        ctx.fill();
+
+        // Refined soft outline (fading gently at palm base so finger blends seamlessly into hand!)
+        const outGrad = ctx.createLinearGradient(0, 6, 0, -34);
+        outGrad.addColorStop(0, 'rgba(115, 62, 76, 0)');
+        outGrad.addColorStop(0.55, 'rgba(115, 62, 76, 0.58)');
+        outGrad.addColorStop(1, 'rgba(115, 62, 76, 0.68)');
+        ctx.strokeStyle = outGrad;
+        ctx.lineWidth = 1.65;
+        ctx.stroke();
+
+        // Subtle anatomical skin crease arcs at PIP and DIP joints
+        ctx.strokeStyle = 'rgba(148, 86, 92, 0.24)';
+        ctx.lineWidth = 1.1;
+        ctx.lineCap = 'round';
+        [-0.36, -0.66].forEach((ratio, j) => {
+          const jy = f.len * ratio;
+          const jw = (j === 0 ? hb * 0.54 : ht * 0.56);
+          const jx = tipLocalX * Math.abs(ratio) * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(jx - jw, jy);
+          ctx.quadraticCurveTo(jx, jy - 2.2, jx + jw, jy);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(jx - jw * 0.72, jy + 3);
+          ctx.quadraticCurveTo(jx, jy + 1.2, jx + jw * 0.72, jy + 3);
+          ctx.stroke();
+        });
+
+        // Dainty Golden Gem Ring on the Ring Finger!
+        if (f.ring) {
+          const ry = -f.len * 0.21;
+          const rw = hb * 0.98;
+          ctx.strokeStyle = '#d99e26';
+          ctx.lineWidth = 4.2;
+          ctx.beginPath();
+          ctx.moveTo(-rw, ry);
+          ctx.quadraticCurveTo(0, ry + 3.5, rw, ry);
+          ctx.stroke();
+          ctx.strokeStyle = '#fff5b8';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-rw * 0.7, ry - 0.5);
+          ctx.quadraticCurveTo(0, ry + 2.2, rw * 0.7, ry - 0.5);
+          ctx.stroke();
+          // Tiny sparkling gem setting
+          G64.ellipse(ctx, 0, ry + 1, 4.2, 3.6, G64.sphereGrad(ctx, -1, ry, 4.5, '#ffffff', muse.accent, '#5e247a'), '#734410', 1);
+          G64.starFlare(ctx, -1, ry - 0.5, 3.5, '#ffffff', 0.75);
+        }
+
+        // ---- ELEGANT SCULPTED ALMOND/OVAL FINGERNAIL ----
+        const nw = ht * 0.78;
+        const nailBaseY = -f.len + 17;
+        const nailTipY = -f.len - 8.5; // Graceful sculpted manicure tip extending softly past fingertip!
+        const nx0 = tipLocalX;
+
+        // Subtle cuticle bed shadow beneath nail
+        ctx.beginPath();
+        ctx.moveTo(nx0 - nw, nailBaseY - 1);
+        ctx.quadraticCurveTo(nx0, nailBaseY + 6.5, nx0 + nw, nailBaseY - 1);
+        ctx.strokeStyle = 'rgba(148, 80, 90, 0.34)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Almond/Oval Nail Plate Path
+        ctx.beginPath();
+        ctx.moveTo(nx0 - nw, nailBaseY);
+        ctx.bezierCurveTo(nx0 - nw * 1.05, nailBaseY - 12, nx0 - nw * 0.78, nailTipY + 4, nx0, nailTipY);
+        ctx.bezierCurveTo(nx0 + nw * 0.78, nailTipY + 4, nx0 + nw * 1.05, nailBaseY - 12, nx0 + nw, nailBaseY);
+        ctx.quadraticCurveTo(nx0, nailBaseY + 5.2, nx0 - nw, nailBaseY);
+        ctx.closePath();
+
+        if (isPainted) {
+          // Glossy 3D dome-shaded lacquer!
+          const nGrad = ctx.createLinearGradient(nx0 - nw, nailBaseY, nx0 + nw, nailTipY);
+          nGrad.addColorStop(0.00, nail.dark);
+          nGrad.addColorStop(0.28, nail.hi);
+          nGrad.addColorStop(0.55, nail.color);
+          nGrad.addColorStop(0.88, nail.dark);
+          nGrad.addColorStop(1.00, nail.color);
+          ctx.fillStyle = nGrad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(72, 22, 54, 0.52)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Curved wet-gloss reflection highlight along left dome of the nail
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(nx0 - nw * 0.46, nailBaseY - 2);
+          ctx.quadraticCurveTo(nx0 - nw * 0.52, (nailBaseY + nailTipY) * 0.5, nx0 - nw * 0.16, nailTipY + 5.5);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          // Tiny secondary pinpoint shine
+          G64.ellipse(ctx, nx0 + nw * 0.34, nailBaseY - 6, 1.3, 3.2, 'rgba(255, 255, 255, 0.35)');
+          ctx.restore();
+        } else {
+          // Natural healthy glossy nail bed + delicate ivory lunula + translucent free tip!
+          const natGrad = ctx.createLinearGradient(nx0, nailBaseY + 4, nx0, nailTipY);
+          natGrad.addColorStop(0.00, '#f5d0cf');
+          natGrad.addColorStop(0.62, '#fbe0de');
+          natGrad.addColorStop(0.76, '#fff3ef');
+          natGrad.addColorStop(1.00, '#fffaf7');
+          ctx.fillStyle = natGrad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(155, 96, 106, 0.42)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          // Subtle pale half-moon lunula near cuticle
+          G64.ellipse(ctx, nx0, nailBaseY + 0.5, nw * 0.55, 3.2, 'rgba(255, 250, 248, 0.65)');
+          // Soft natural nail gloss
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(nx0 - nw * 0.38, nailBaseY - 3);
+          ctx.lineTo(nx0 - nw * 0.2, nailTipY + 7);
+          ctx.stroke();
+        }
+
+        ctx.restore();
 
         if (isPainted && (p > 0.8 || idx === paintedCount - 1)) {
-          G64.starFlare(ctx, f.x + f.w / 2, f.y - 6, 8, '#fff7a3');
+          G64.starFlare(ctx, worldTipX, worldTipY - 4, 7.5, '#fff8b8');
         }
       });
 
-      // Animated 3D Polish Brush
+      ctx.restore(); // end subtle breathing handLift
+
+      // 3. Sleek Tilted Salon Polish Brush gliding along each almond nail!
       if (paintedCount < 5) {
-        const target = fingers[paintedCount];
+        const target = fingerTips[paintedCount];
         const subP = (p * 6.2) % 1;
-        const bx = target.x + target.w / 2;
-        const by = target.y - 24 + Math.sin(subP * Math.PI) * 20;
-        G64.roundRect(ctx, bx - 11, by - 78, 22, 56, 6);
-        ctx.fillStyle = G64.cylGrad(ctx, bx - 11, 22, '#1c0b29', '#4f286e', '#864fb0');
-        ctx.fill(); ctx.strokeStyle = '#2b1437'; ctx.lineWidth = 2.5; ctx.stroke();
-        ctx.fillStyle = '#2b1437'; ctx.fillRect(bx - 3, by - 22, 6, 22);
-        G64.ellipse(ctx, bx, by + 6, 9, 12, nail.color, '#2b1437', 2);
+        const strokeSlide = Math.sin(subP * Math.PI) * 18;
+        ctx.save();
+        ctx.translate(target.x + 8, target.y - 14 + strokeSlide);
+        ctx.rotate(target.ang + 0.32);
+
+        // Bristle fan dipped in glossy polish
+        ctx.beginPath();
+        ctx.moveTo(-4, 0);
+        ctx.lineTo(4, 0);
+        ctx.quadraticCurveTo(6.5, 11, 0, 17);
+        ctx.quadraticCurveTo(-6.5, 11, -4, 0);
+        ctx.closePath();
+        ctx.fillStyle = nail.color;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(55, 18, 48, 0.65)';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+        // Glossy lacquer bead at bristle tip
+        G64.ellipse(ctx, -1.5, 9, 1.5, 4.5, 'rgba(255,255,255,0.65)');
+
+        // Sleek tapered wand stem
+        ctx.fillStyle = '#2d1442';
+        ctx.fillRect(-2.4, -26, 4.8, 26);
+
+        // Gold collar ring & sculpted glossy ergonomic cap
+        G64.roundRect(ctx, -7, -34, 14, 9, 3);
+        ctx.fillStyle = G64.cylGrad(ctx, -7, 14, '#a86b0d', '#ffd24c', '#fff9c4');
+        ctx.fill(); ctx.strokeStyle = '#3b1c4f'; ctx.lineWidth = 1.5; ctx.stroke();
+
+        G64.roundRect(ctx, -9.5, -96, 19, 64, 8);
+        ctx.fillStyle = G64.cylGrad(ctx, -9.5, 19, '#1f0c30', '#5a2e80', '#9f68cc');
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
       }
 
-      // Glossy 3D Polish Bottle beside pillow
-      G64.roundRect(ctx, 502, 310, 66, 76, 14);
-      ctx.fillStyle = G64.cylGrad(ctx, 502, 66, nail.dark, nail.color, nail.hi);
-      ctx.fill(); ctx.strokeStyle = '#2b1437'; ctx.lineWidth = 3; ctx.stroke();
-      G64.roundRect(ctx, 522, 276, 26, 36, 6);
-      ctx.fillStyle = G64.cylGrad(ctx, 522, 26, '#1c0b29', '#4f286e', '#864fb0');
+      // 4. Faceted Luxury Crystal-Glass Nail Polish Bottle beside the pillow
+      ctx.save();
+      // Bottle shadow
+      G64.ellipse(ctx, 540, 396, 44, 12, 'rgba(72, 24, 78, 0.24)');
+      // Thick crystal glass base
+      G64.roundRect(ctx, 502, 312, 76, 84, 16);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fill();
+      ctx.strokeStyle = '#4a245e'; ctx.lineWidth = 2.4; ctx.stroke();
+      // Rich lacquer inside glass walls
+      G64.roundRect(ctx, 510, 322, 60, 62, 11);
+      ctx.fillStyle = G64.cylGrad(ctx, 510, 60, nail.dark, nail.color, nail.hi);
+      ctx.fill();
+      // Crisp specular crystal glass shine stripe
+      G64.roundRect(ctx, 515, 322, 10, 60, 5);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fill();
+      // Gold neck collar & slender sculpted cap
+      G64.roundRect(ctx, 524, 298, 32, 16, 4);
+      ctx.fillStyle = G64.cylGrad(ctx, 524, 32, '#a86b0d', '#ffd24c', '#fff9c4');
+      ctx.fill(); ctx.strokeStyle = '#3b1c4f'; ctx.lineWidth = 2; ctx.stroke();
+      G64.roundRect(ctx, 527, 252, 26, 48, 7);
+      ctx.fillStyle = G64.cylGrad(ctx, 527, 26, '#1f0c30', '#5a2e80', '#9f68cc');
       ctx.fill(); ctx.stroke();
+      // Tiny gold crest emblem on bottle
+      G64.heart(ctx, 540, 354, 7.5, '#fff6c2', '#ffffff');
+      ctx.restore();
       return;
     }
 
@@ -3001,27 +4347,42 @@
   }
 
   /* =========================================================================
-     8. N64 PEDESTAL REVEAL & GLITTER SPIN TRANSFORMATION
+     8. N64 PEDESTAL REVEAL, GLITTER SPIN & SPA READINESS SCORE
      ========================================================================= */
   function startRevealSequence() {
     const museId = session.selectedMuse;
     const st = session.dollStates[museId];
     session.completedMuses[museId] = true;
 
+    const scoreData = calculateSpaScore(museId);
+
     const box = document.getElementById('reveal-activities-box');
     const ul = document.getElementById('reveal-list-items');
+    const scoreCard = document.getElementById('reveal-score-card');
     const bannerText = document.getElementById('reveal-banner-text');
     const toHouseBtn = document.getElementById('btn-to-dreamhouse');
     box.classList.remove('shown');
+    scoreCard.classList.remove('shown');
     ul.innerHTML = '';
     toHouseBtn.style.display = 'none';
     bannerText.textContent = `${MUSES[museId].name} steps onto the Spa Pedestal...`;
 
+    // Pre-populate breakdown rows (number animates up once revealed!)
+    document.getElementById('reveal-score-num').textContent = '0 / 100';
+    document.getElementById('reveal-score-stars').textContent =
+      '★'.repeat(scoreData.stars) + '☆'.repeat(5 - scoreData.stars);
+    document.getElementById('reveal-score-rank').textContent = scoreData.rank;
+    document.getElementById('reveal-score-breakdown').innerHTML = `
+      <div class="score-breakdown-row"><span>Spa Treatments</span><span>+${scoreData.treatmentsPts} / 75</span></div>
+      <div class="score-breakdown-row"><span>Spa Care Order</span><span>+${scoreData.orderPts} / 12</span></div>
+      <div class="score-breakdown-row"><span>Glam Harmony</span><span>+${scoreData.harmonyPts} / 13</span></div>
+    `;
+
     const listCount = st.activities.length;
-    const listStart = 650;
-    const listStepMs = 420;
-    const spinStart = listStart + listCount * listStepMs + 650;
-    const spinDuration = 2600;
+    const listStart = 600;
+    const listStepMs = 380;
+    const spinStart = listStart + listCount * listStepMs + 550;
+    const spinDuration = 2400;
     const afterStart = spinStart + spinDuration;
 
     session.reveal = {
@@ -3032,9 +4393,9 @@
       spinStart,
       spinDuration,
       afterStart,
+      scoreData,
       spinSoundPlayed: false,
       fanfarePlayed: false,
-      autoAdvanceAt: afterStart + 4500,
       particles: Array.from({ length: 76 }, (_, i) => ({
         ang: (i / 76) * Math.PI * 2,
         r: 28 + (i % 7) * 20,
@@ -3069,7 +4430,7 @@
       G64.starFlare(ctx, sx, sy, 2.5 + (i % 2), '#fff5c4', a);
     }
 
-    const pcx = w / 2 + 48; // Balanced right of upper-left Spa Activities list
+    const pcx = w / 2; // Centered cleanly between Spa Activities (left) and Score Card (right)!
 
     // Volumetric Golden Spotlight Beam aligned squarely over Pedestal!
     const spotG = ctx.createLinearGradient(pcx, 0, pcx, h);
@@ -3098,17 +4459,13 @@
 
     // Ornate Cylindrical 3D Fluted Marble Pedestal
     const pedTop = 326;
-    // Stepped round marble base
     G64.ellipse(ctx, pcx, 412, 98, 20, G64.cylGrad(ctx, pcx - 98, 196, '#bca4cc', '#fff6fc', '#ffffff'), '#2b1437', 3);
     G64.ellipse(ctx, pcx, 396, 84, 17, G64.cylGrad(ctx, pcx - 84, 168, '#cbb6dc', '#fffaf5', '#ffffff'), '#2b1437', 2.8);
-    // Cylindrical fluted shaft
     ctx.fillStyle = G64.cylGrad(ctx, pcx - 62, 124, '#c7b2d6', '#fff9f2', '#ffffff', '#dfd0eb');
     ctx.fillRect(pcx - 62, pedTop + 8, 124, 62);
     ctx.strokeStyle = '#2b1437'; ctx.lineWidth = 3; ctx.strokeRect(pcx - 62, pedTop + 8, 124, 62);
-    // Curved fluting shadows
     ctx.fillStyle = 'rgba(130, 95, 155, 0.22)';
     [-44, -24, -4, 16, 36].forEach(fx => ctx.fillRect(pcx + fx, pedTop + 12, 7, 54));
-    // Sculpted Marble & Gold Top Cap
     G64.ellipse(ctx, pcx, pedTop + 12, 82, 17, G64.cylGrad(ctx, pcx - 82, 164, '#a86b0d', '#ffd24c', '#fff8c4'), '#2b1437', 3);
     G64.ellipse(ctx, pcx, pedTop + 4, 78, 15, G64.cylGrad(ctx, pcx - 78, 156, '#d4c0e0', '#fffaf5', '#ffffff'), '#2b1437', 2.5);
     G64.ellipse(ctx, pcx, pedTop + 2, 62, 11, G64.sphereGrad(ctx, pcx, pedTop, 64, '#ffc4e2', '#ff75b5', '#bd3372'));
@@ -3116,6 +4473,7 @@
     // Choreographed Reveal Beats
     const box = document.getElementById('reveal-activities-box');
     const ul = document.getElementById('reveal-list-items');
+    const scoreCard = document.getElementById('reveal-score-card');
     const bannerText = document.getElementById('reveal-banner-text');
     const toHouseBtn = document.getElementById('btn-to-dreamhouse');
 
@@ -3144,7 +4502,6 @@
       const turns = sp < 0.72 ? sp * 4.5 : 3.24 + (sp - 0.72) * 2.2;
       const isAfter = sp >= 0.62;
 
-      // Glowing 3D Translucent Magic Rings orbiting the Pedestal
       const ringR = 52 + Math.sin(sp * Math.PI) * 76;
       ctx.strokeStyle = 'rgba(255, 224, 102, 0.65)'; ctx.lineWidth = 4;
       G64.ellipse(ctx, pcx, pedTop - 92, ringR, ringR * 0.24, null, 'rgba(255, 224, 102, 0.7)', 4);
@@ -3154,7 +4511,6 @@
         time: t, forceBefore: !isAfter, expr: isAfter ? 'happy' : 'idle', spinPhase: turns, scale: 0.96
       });
 
-      // Swirling N64 Glitter Flares all around!
       r.particles.forEach((pt, idx) => {
         const a = pt.ang + sp * pt.speed * 5.2;
         const rad = pt.r * (0.45 + Math.sin(sp * Math.PI) * 1.25);
@@ -3163,7 +4519,6 @@
         G64.starFlare(ctx, gx, gy, idx % 4 === 0 ? 8 : 5, pt.color);
       });
 
-      // Radiant Starlight Flash at the moment of transformation
       if (sp > 0.54 && sp < 0.72) {
         const alpha = 1 - Math.abs(sp - 0.63) / 0.09;
         ctx.fillStyle = `rgba(255, 252, 224, ${alpha * 0.92})`;
@@ -3172,10 +4527,16 @@
     } else {
       if (!r.fanfarePlayed) {
         r.fanfarePlayed = true;
-        bannerText.textContent = `✨ Ta-da! ${MUSES[museId].name} looks radiant! ✨`;
+        bannerText.textContent = `✨ ${MUSES[museId].name} scored ${r.scoreData.total} / 100! ✨`;
+        scoreCard.classList.add('shown');
         toHouseBtn.style.display = 'inline-block';
         SFX.fanfare();
       }
+
+      // Smooth count-up animation for the Spa Score!
+      const tallyP = Math.min(1, (elapsed - r.afterStart) / 900);
+      const shownScore = Math.round(r.scoreData.total * (1 - Math.pow(1 - tallyP, 3)));
+      document.getElementById('reveal-score-num').textContent = `${shownScore} / 100`;
 
       // Soft Glowing Golden Halo Behind Transformed Doll
       const pulse = Math.sin(t * 5) * 10;
@@ -3196,21 +4557,27 @@
         const gy = pedTop - 112 + Math.sin(a * 1.4) * 86;
         G64.starFlare(ctx, gx, gy, i % 3 === 0 ? 8 : 5, i % 2 ? '#fff5a3' : '#ff99cc', 0.45 + 0.55 * Math.abs(Math.sin(t * 4 + i)));
       }
-
-      if (elapsed >= r.autoAdvanceAt) {
-        goToDreamhouse(true);
-      }
     }
   }
 
   /* =========================================================================
-     9. FINAL N64 SCENE: BARBIE DREAMHOUSE WITH 3D CORINTHIAN COLUMNS & 3 MUSES
+     9. INTERACTIVE N64 CORINTHIAN DREAMHOUSE SCENE WITH CLICKABLE MUSE ROOMS
      ========================================================================= */
+  const DREAMHOUSE_MUSE_SPOTS = [
+    { id: 'melete', roomIdx: 0, x: 204, y: 222, scale: 0.46, hit: { x: 118, y: 122, w: 142, h: 106 } },
+    { id: 'aoide',  roomIdx: 1, x: 360, y: 224, scale: 0.50, hit: { x: 272, y: 122, w: 176, h: 106 } },
+    { id: 'mneme',  roomIdx: 5, x: 498, y: 342, scale: 0.46, hit: { x: 460, y: 238, w: 142, h: 110 } }
+  ];
+
   function goToDreamhouse(autoRollCredits = false) {
+    const doneCount = MUSE_ORDER.filter(id => session.completedMuses[id]).length;
     document.getElementById('dreamhouse-title').textContent =
-      `🏛️ ${MUSES[session.selectedMuse].name} & the Three Muses' Dreamhouse! ✨`;
+      `🏛️ Three Muses' Dreamhouse (${doneCount}/3 Pampered)`;
+    document.getElementById('dreamhouse-top-tip').textContent =
+      '✨ Click any Muse in the Dreamhouse to visit & decorate her room! ✨';
     session.dreamhouseEnterTime = performance.now();
-    session.dreamhouseAutoCredits = autoRollCredits;
+    session.dreamhouseAutoCredits = false; // Stay interactive so Hannah can click each doll!
+    session.dreamhouseHoverMuse = null;
     switchScreen('dreamhouse');
     SFX.sparkle();
   }
@@ -3377,20 +4744,37 @@
     ctx.strokeStyle = ink; ctx.lineWidth = 3;
     ctx.strokeRect(hx, 116, hw, 238);
 
-    // 6 Cozy Sunlit 3D Cutaway Dreamhouse Rooms (2 Stories)
+    // 6 Cozy Sunlit 3D Cutaway Dreamhouse Rooms (2 Stories) — Muse suites live-reflect room decor!
+    const getMuseRoomPalette = id => {
+      const rm = session.roomStates[id];
+      const wObj = ROOM_WALLS.find(x => x.id === rm.wall) || ROOM_WALLS[0];
+      const cObj = ROOM_CARPETS.find(x => x.id === rm.carpet) || ROOM_CARPETS[0];
+      const lObj = ROOM_LAMPS.find(x => x.id === rm.lamp) || ROOM_LAMPS[0];
+      return { bg: wObj.bot, stripe: wObj.stripe, floor: cObj.base, glow: lObj.glow };
+    };
+    const pMel = getMuseRoomPalette('melete');
+    const pAoi = getMuseRoomPalette('aoide');
+    const pMne = getMuseRoomPalette('mneme');
+
     const rooms = [
-      { x: 118, y: 122, w: 142, h: 106, bg: '#f5e6ff', stripe: '#ebd4ff', floor: '#d6a3e8' }, // Upper Left Music Suite
-      { x: 272, y: 122, w: 176, h: 106, bg: '#ffe6f4', stripe: '#ffd4ec', floor: '#f29bc6' }, // Upper Center Royal Salon
-      { x: 460, y: 122, w: 142, h: 106, bg: '#e0f7ff', stripe: '#ccf0ff', floor: '#a0d6f2' }, // Upper Right Canopy Suite
-      { x: 118, y: 238, w: 142, h: 110, bg: '#fff2e3', stripe: '#ffe5cc', floor: '#e8b990' }, // Lower Left Tea Lounge
-      { x: 272, y: 238, w: 176, h: 110, bg: '#fff8fb', stripe: '#ffe8f4', floor: '#f2cee6' }, // Lower Center Grand Foyer
-      { x: 460, y: 238, w: 142, h: 110, bg: '#e8fff3', stripe: '#d1fae6', floor: '#94d9b8' }  // Lower Right Vanity Parlor
+      { x: 118, y: 122, w: 142, h: 106, bg: pMel.bg, stripe: pMel.stripe, floor: pMel.floor, glow: pMel.glow, museId: 'melete' },
+      { x: 272, y: 122, w: 176, h: 106, bg: pAoi.bg, stripe: pAoi.stripe, floor: pAoi.floor, glow: pAoi.glow, museId: 'aoide' },
+      { x: 460, y: 122, w: 142, h: 106, bg: '#e0f7ff', stripe: '#ccf0ff', floor: '#a0d6f2' },
+      { x: 118, y: 238, w: 142, h: 110, bg: '#fff2e3', stripe: '#ffe5cc', floor: '#e8b990' },
+      { x: 272, y: 238, w: 176, h: 110, bg: '#fff8fb', stripe: '#ffe8f4', floor: '#f2cee6' },
+      { x: 460, y: 238, w: 142, h: 110, bg: pMne.bg, stripe: pMne.stripe, floor: pMne.floor, glow: pMne.glow, museId: 'mneme' }
     ];
 
     rooms.forEach(rm => {
       ctx.fillStyle = rm.bg; ctx.fillRect(rm.x, rm.y, rm.w, rm.h);
       ctx.fillStyle = rm.stripe;
       for (let sx = rm.x; sx < rm.x + rm.w; sx += 18) ctx.fillRect(sx, rm.y, 9, rm.h - 18);
+      // Warm interior lamp glow in each Muse's suite
+      if (rm.glow) {
+        const lg = ctx.createRadialGradient(rm.x + rm.w * 0.5, rm.y + rm.h * 0.45, 4, rm.x + rm.w * 0.5, rm.y + rm.h * 0.45, rm.w * 0.65);
+        lg.addColorStop(0, rm.glow); lg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = lg; ctx.fillRect(rm.x, rm.y, rm.w, rm.h);
+      }
       // Warm interior ambient shadow at top of ceiling
       const cg = ctx.createLinearGradient(0, rm.y, 0, rm.y + 24);
       cg.addColorStop(0, 'rgba(80, 35, 110, 0.16)'); cg.addColorStop(1, 'rgba(80, 35, 110, 0)');
@@ -3398,6 +4782,17 @@
       // Floor
       ctx.fillStyle = rm.floor; ctx.fillRect(rm.x, rm.y + rm.h - 18, rm.w, 18);
       ctx.fillStyle = '#ffffff'; ctx.fillRect(rm.x, rm.y + rm.h - 19, rm.w, 2);
+
+      // Highlight glowing border when player hovers over this Muse's room!
+      if (rm.museId && session.dreamhouseHoverMuse === rm.museId) {
+        ctx.save();
+        ctx.strokeStyle = '#ffe266';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(rm.x + 2, rm.y + 2, rm.w - 4, rm.h - 4);
+        ctx.fillStyle = 'rgba(255, 246, 190, 0.16)';
+        ctx.fillRect(rm.x, rm.y, rm.w, rm.h);
+        ctx.restore();
+      }
     });
 
     // 3D-Shaded Dreamhouse Furniture Details!
@@ -3444,24 +4839,49 @@
     ctx.fillStyle = '#ff7eb6'; ctx.fillRect(hx + 2, 227, hw - 4, 11);
     ctx.fillStyle = '#fff4b8'; ctx.fillRect(hx + 2, 230, hw - 4, 4);
 
-    // 3. ALL THREE N64 3D-SHADED MUSE DOLLS WAVING INSIDE THE DREAMHOUSE!
-    const others = MUSE_ORDER.filter(id => id !== session.selectedMuse);
-    const placements = [
-      { id: others[0],            x: 206, y: 222, scale: 0.44 },
-      { id: session.selectedMuse, x: 360, y: 224, scale: 0.50, star: true },
-      { id: others[1],            x: 498, y: 342, scale: 0.44 }
-    ];
+    // 3. ALL THREE N64 3D-SHADED CLICKABLE MUSE DOLLS WAVING INSIDE THE DREAMHOUSE!
+    DREAMHOUSE_MUSE_SPOTS.forEach(pl => {
+      const hovered = session.dreamhouseHoverMuse === pl.id;
+      const isSelected = pl.id === session.selectedMuse;
+      const scale = pl.scale * (hovered ? 1.09 : 1);
 
-    placements.forEach(pl => {
+      if (hovered || isSelected) {
+        const aura = ctx.createRadialGradient(pl.x, pl.y - 52, 6, pl.x, pl.y - 52, hovered ? 52 : 40);
+        aura.addColorStop(0, hovered ? 'rgba(255, 248, 175, 0.65)' : 'rgba(255, 245, 190, 0.35)');
+        aura.addColorStop(1, 'rgba(255, 248, 175, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath(); ctx.arc(pl.x, pl.y - 52, hovered ? 52 : 40, 0, Math.PI * 2); ctx.fill();
+      }
+
       drawDoll64(ctx, pl.x, pl.y, pl.id, session.dollStates[pl.id], {
-        time: t, expr: 'happy', wave: true, scale: pl.scale
+        time: t, expr: 'happy', wave: true, scale
       });
-      if (pl.star) {
-        for (let k = 0; k < 6; k++) {
-          const a = (k / 6) * Math.PI * 2 + t * 2.4;
-          G64.starFlare(ctx, pl.x + Math.cos(a) * 46, pl.y - 54 + Math.sin(a) * 42, 6, '#fff5a3');
+
+      if (hovered || isSelected) {
+        for (let k = 0; k < (hovered ? 6 : 4); k++) {
+          const a = (k / (hovered ? 6 : 4)) * Math.PI * 2 + t * 2.6;
+          G64.starFlare(ctx, pl.x + Math.cos(a) * 42, pl.y - 52 + Math.sin(a) * 36, hovered ? 6.5 : 4.8, '#fff5a3');
         }
       }
+
+      // Clickable Name & Room Badge above each Muse!
+      const muse = MUSES[pl.id];
+      const rmScore = calculateRoomScore(pl.id);
+      const badgeY = pl.hit.y + 13;
+      const badgeX = pl.hit.x + pl.hit.w / 2;
+      const pillW = hovered ? 102 : 84;
+      G64.roundRect(ctx, badgeX - pillW / 2, badgeY - 10, pillW, 18, 9);
+      ctx.fillStyle = hovered ? '#ffd24c' : 'rgba(46, 18, 82, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = hovered ? '#27133a' : '#ffd24c';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.fillStyle = hovered ? '#27133a' : '#fff9d6';
+      ctx.font = 'bold 10px "Trebuchet MS", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const labelTxt = hovered ? `Open ${muse.name}!` : `${muse.name}${rmScore.customized > 0 ? ' 🛏️' : ''}${session.completedMuses[pl.id] ? ' ★' : ''}`;
+      ctx.fillText(labelTxt, badgeX, badgeY - 0.5);
     });
 
     // Cute White & Pink Balcony Railing across Upper Center
@@ -3496,11 +4916,861 @@
       if (i % 2 === 0) G64.heart(ctx, fx, fy, 8, '#ff66ad', '#ffd6ec');
       else G64.starFlare(ctx, fx, fy, 6, '#fff5a3');
     }
+  }
 
-    // Smoothly transition from Dreamhouse to Credits after 5.5s by default!
-    if (session.dreamhouseAutoCredits && now - session.dreamhouseEnterTime >= 5500) {
-      session.dreamhouseAutoCredits = false;
-      goToCredits(true);
+  /* =========================================================================
+     9B. MUSE BEDROOM DECORATOR (Wall, Lamps, Bed Design & Color, Carpet!)
+     ========================================================================= */
+  function enterMuseRoom(museId) {
+    session.selectedMuse = museId;
+    session.roomTab = 'wall';
+    session.roomSparkleTime = performance.now();
+    const muse = MUSES[museId];
+    document.getElementById('room-panel-title').textContent = `🛏️ ${muse.name}'s Suite`;
+    document.getElementById('btn-room-pamper').textContent = `💅 Spa ${muse.name}`;
+    document.getElementById('room-caption').textContent =
+      `Decorate ${muse.name}'s room! Try changing walls, lamps, bed style, bedding & carpet!`;
+    updateRoomUI();
+    switchScreen('room');
+    SFX.pickDoll();
+  }
+
+  function updateRoomUI() {
+    const museId = session.selectedMuse;
+    const rm = session.roomStates[museId];
+    const score = calculateRoomScore(museId);
+    document.getElementById('room-score-pill').textContent = `★ Room Score: ${score.total} / 100`;
+
+    document.querySelectorAll('.room-tab-btn').forEach(btn => {
+      const tab = btn.dataset.roomTab;
+      btn.classList.toggle('active', tab === session.roomTab);
+      btn.classList.toggle('touched', !!rm.touched[tab]);
+    });
+
+    const grid = document.getElementById('room-options-grid');
+    grid.innerHTML = '';
+
+    const tabMap = {
+      wall:      { items: ROOM_WALLS,       field: 'wall' },
+      lamp:      { items: ROOM_LAMPS,       field: 'lamp' },
+      bedDesign: { items: ROOM_BED_DESIGNS, field: 'bedDesign' },
+      bedColor:  { items: ROOM_BED_COLORS,  field: 'bedColor' },
+      carpet:    { items: ROOM_CARPETS,     field: 'carpet' }
+    };
+    const cfg = tabMap[session.roomTab];
+
+    cfg.items.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'room-opt-btn' + (rm[cfg.field] === opt.id ? ' selected' : '');
+      const cv = document.createElement('canvas');
+      cv.width = 116; cv.height = 88;
+      renderRoomSwatch64(cv, cfg.field, opt, rm);
+
+      const lbl = document.createElement('span');
+      lbl.textContent = opt.name;
+
+      btn.appendChild(cv);
+      btn.appendChild(lbl);
+      btn.addEventListener('click', () => {
+        SFX.unlock();
+        SFX.sparkle();
+        rm[cfg.field] = opt.id;
+        rm.touched[cfg.field] = true;
+        session.roomSparkleTime = performance.now();
+        const newScore = calculateRoomScore(museId);
+        document.getElementById('room-caption').textContent =
+          `✨ ${MUSES[museId].name} loves the ${opt.name}! (Room Score: ${newScore.total}/100)`;
+        updateRoomUI();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderRoomSwatch64(canvas, field, opt, rm) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    const ink = '#2b1437';
+    ctx.clearRect(0, 0, w, h);
+
+    if (field === 'wall') {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, opt.top); g.addColorStop(1, opt.bot);
+      G64.roundRect(ctx, 6, 6, w - 12, h - 12, 10);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.fillStyle = opt.stripe;
+      for (let x = 14; x < w - 14; x += 18) ctx.fillRect(x, 8, 8, h - 22);
+      ctx.fillStyle = opt.trim; ctx.fillRect(8, h - 18, w - 16, 10);
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+      G64.roundRect(ctx, 6, 6, w - 12, h - 12, 10); ctx.stroke();
+    } else if (field === 'lamp') {
+      G64.roundRect(ctx, 6, 6, w - 12, h - 12, 10);
+      ctx.fillStyle = '#331757'; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.stroke();
+      const lg = ctx.createRadialGradient(w / 2, h / 2 - 4, 3, w / 2, h / 2 - 4, 36);
+      lg.addColorStop(0, opt.glow); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = lg; ctx.fillRect(8, 8, w - 16, h - 16);
+      drawRoomLamp64(ctx, w / 2, h - 14, opt, 0.56, 0);
+    } else if (field === 'bedDesign') {
+      const col = ROOM_BED_COLORS.find(c => c.id === rm.bedColor) || ROOM_BED_COLORS[0];
+      G64.roundRect(ctx, 4, 4, w - 8, h - 8, 10);
+      ctx.fillStyle = '#f8eefb'; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+      ctx.save();
+      ctx.translate(10, 12);
+      ctx.scale(0.38, 0.38);
+      drawRoomBed64(ctx, 0, 26, opt.id, col);
+      ctx.restore();
+    } else if (field === 'bedColor') {
+      // Plush pillow + duvet color swatch
+      G64.roundRect(ctx, 10, 26, w - 20, h - 36, 12);
+      ctx.fillStyle = G64.cylGrad(ctx, 10, w - 20, opt.shadow, opt.base, opt.hi);
+      ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.stroke();
+      G64.roundRect(ctx, 18, 14, 38, 22, 8);
+      ctx.fillStyle = opt.hi; ctx.fill(); ctx.stroke();
+      G64.roundRect(ctx, 60, 14, 38, 22, 8);
+      ctx.fillStyle = opt.hi; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = opt.trim; ctx.fillRect(12, 42, w - 24, 7);
+    } else if (field === 'carpet') {
+      G64.roundRect(ctx, 6, 6, w - 12, h - 12, 10);
+      ctx.fillStyle = '#f5e4f5'; ctx.fill();
+      G64.ellipse(ctx, w / 2, h / 2, 46, 28, opt.border, ink, 2.5);
+      G64.ellipse(ctx, w / 2, h / 2, 39, 22, opt.base);
+      G64.ellipse(ctx, w / 2, h / 2, 26, 14, opt.inner);
+      if (opt.pattern === 'stars') G64.starFlare(ctx, w / 2, h / 2, 10, '#fff7b0');
+      else if (opt.pattern === 'heart') G64.heart(ctx, w / 2, h / 2, 10, '#ff6db3', '#ffe6f3');
+      else if (opt.pattern === 'sun') G64.ellipse(ctx, w / 2, h / 2, 11, 7, '#fff9c4');
+    }
+  }
+
+  function drawRoomBed64(ctx, bx, by, design, col) {
+    const ink = '#361a4f';
+    // Bed frame occupies roughly x: bx..bx+256, y: by..by+195
+    // Soft floor shadow
+    G64.ellipse(ctx, bx + 128, by + 184, 134, 24, 'rgba(46, 18, 72, 0.24)');
+
+    // 1. ARCHITECTURAL HEADBOARD & BACK POSTS
+    if (design === 'canopy') {
+      // Back canopy posts & sheer flowing back drape
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 16, 12, '#9e620c', '#ffd24c', '#fff9c4');
+      ctx.fillRect(bx + 16, by - 44, 12, 195);
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.strokeRect(bx + 16, by - 44, 12, 195);
+      ctx.fillRect(bx + 228, by - 44, 12, 195);
+      ctx.strokeRect(bx + 228, by - 44, 12, 195);
+
+      // Soft sheer draped canopy backdrop
+      const drapeG = ctx.createLinearGradient(bx + 28, by - 36, bx + 228, by + 90);
+      drapeG.addColorStop(0, col.hi); drapeG.addColorStop(0.5, 'rgba(255,255,255,0.75)'); drapeG.addColorStop(1, col.hi);
+      ctx.fillStyle = drapeG;
+      ctx.fillRect(bx + 28, by - 32, 200, 128);
+
+      // Tufted Velvet Headboard
+      G64.roundRect(ctx, bx + 26, by + 16, 204, 86, 18);
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 26, 204, col.shadow, col.base, col.hi);
+      ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.6; ctx.stroke();
+
+      // Crown canopy valance bar & scalloped drapery at top!
+      G64.roundRect(ctx, bx + 8, by - 54, 240, 22, 8);
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 8, 240, col.shadow, col.base, col.hi);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = col.trim; ctx.fillRect(bx + 12, by - 38, 232, 5);
+      // Side gathered satin curtains tied with gold sashes
+      ctx.beginPath();
+      ctx.moveTo(bx + 22, by - 32); ctx.quadraticCurveTo(bx + 48, by + 20, bx + 24, by + 95);
+      ctx.lineTo(bx + 14, by + 95); ctx.lineTo(bx + 14, by - 32); ctx.closePath();
+      ctx.fillStyle = col.base; ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(bx + 234, by - 32); ctx.quadraticCurveTo(bx + 208, by + 20, bx + 232, by + 95);
+      ctx.lineTo(bx + 242, by + 95); ctx.lineTo(bx + 242, by - 32); ctx.closePath();
+      ctx.fillStyle = col.base; ctx.fill(); ctx.stroke();
+    } else if (design === 'sleigh') {
+      // Sweeping Princess Sleigh Scrolled Headboard
+      ctx.beginPath();
+      ctx.moveTo(bx + 18, by + 112);
+      ctx.bezierCurveTo(bx + 2, by + 48, bx + 22, by - 6, bx + 64, by - 2);
+      ctx.quadraticCurveTo(bx + 128, by - 22, bx + 192, by - 2);
+      ctx.bezierCurveTo(bx + 234, by - 6, bx + 254, by + 48, bx + 238, by + 112);
+      ctx.closePath();
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 10, 236, '#a86b0d', '#f5c23b', '#fff6c4');
+      ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.8; ctx.stroke();
+
+      // Inner upholstered velvet headboard panel
+      G64.roundRect(ctx, bx + 32, by + 14, 192, 86, 22);
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 32, 192, col.shadow, col.base, col.hi);
+      ctx.fill(); ctx.stroke();
+      // Royal gold heart crest
+      G64.ellipse(ctx, bx + 128, by + 8, 22, 15, G64.sphereGrad(ctx, bx + 125, by + 4, 20, '#fff9c4', '#ffd24c', '#a86b0d'), ink, 2);
+      G64.heart(ctx, bx + 128, by + 8, 8, '#ff5ca8', '#ffe3f2');
+    } else if (design === 'cloud') {
+      // Scalloped Pearl Shell / Cloud Velvet Headboard
+      ctx.beginPath();
+      ctx.moveTo(bx + 20, by + 108);
+      for (let i = 0; i < 5; i++) {
+        const sx = bx + 42 + i * 43;
+        const peakY = by + (i === 2 ? -18 : i === 1 || i === 3 ? -6 : 10);
+        ctx.quadraticCurveTo(sx, peakY, sx + 22, by + 26);
+      }
+      ctx.lineTo(bx + 236, by + 108);
+      ctx.closePath();
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 20, 216, col.shadow, col.base, col.hi);
+      ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.8; ctx.stroke();
+
+      // Radiating shell pleats & glowing pearls!
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'; ctx.lineWidth = 2.2;
+      [64, 96, 128, 160, 192].forEach(px0 => {
+        ctx.beginPath(); ctx.moveTo(bx + px0, by + 16); ctx.lineTo(bx + 128 + (px0 - 128) * 0.45, by + 98); ctx.stroke();
+      });
+      [44, 86, 128, 170, 212].forEach((px0, i) => {
+        const py0 = by + (i === 2 ? -4 : i === 1 || i === 3 ? 6 : 20);
+        G64.ellipse(ctx, bx + px0, py0, 6, 6, G64.sphereGrad(ctx, bx + px0 - 1.5, py0 - 1.5, 6, '#ffffff', '#fff2fa', '#c9a6d4'), ink, 1.5);
+      });
+    } else {
+      // Grecian Pillar Bed (Miniature Fluted Columns + Classical Pediment!)
+      // Classical pediment headboard
+      ctx.beginPath();
+      ctx.moveTo(bx + 128, by - 26);
+      ctx.lineTo(bx + 18, by + 16);
+      ctx.lineTo(bx + 238, by + 16);
+      ctx.closePath();
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 18, 220, '#c7b0d6', '#fffaf5', '#ffffff');
+      ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.6; ctx.stroke();
+      G64.ellipse(ctx, bx + 128, by - 2, 16, 10, '#ffd24c', ink, 1.8);
+
+      // Velvet headboard panel
+      G64.roundRect(ctx, bx + 32, by + 16, 192, 86, 6);
+      ctx.fillStyle = G64.cylGrad(ctx, bx + 32, 192, col.shadow, col.base, col.hi);
+      ctx.fill(); ctx.stroke();
+
+      // Flanking miniature fluted marble & gold pillars
+      [bx + 24, bx + 232].forEach(px0 => {
+        ctx.fillStyle = G64.cylGrad(ctx, px0 - 10, 20, '#bfa6d4', '#fffaf5', '#ffffff');
+        ctx.fillRect(px0 - 10, by + 14, 20, 152);
+        ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.strokeRect(px0 - 10, by + 14, 20, 152);
+        G64.roundRect(ctx, px0 - 14, by + 8, 28, 9, 3);
+        ctx.fillStyle = '#ffd24c'; ctx.fill(); ctx.stroke();
+      });
+    }
+
+    // 2. PLUMP 3D PILLOWS
+    [[bx + 76, by + 88], [bx + 180, by + 88]].forEach(([px0, py0]) => {
+      G64.ellipse(ctx, px0, py0, 44, 22, G64.sphereGrad(ctx, px0 - 8, py0 - 6, 44, '#ffffff', col.hi, col.base), ink, 2.2);
+      G64.ellipse(ctx, px0, py0, 26, 10, 'rgba(255,255,255,0.45)');
+    });
+    // Cute Accent Heart Cushion in Center!
+    G64.heart(ctx, bx + 128, by + 92, 16, col.trim === '#ffffff' ? '#ff7eb6' : col.trim, '#ffffff');
+
+    // 3. 3D PERSPECTIVE MATTRESS & LUXURIOUS DUVET COMFORTER
+    ctx.beginPath();
+    ctx.moveTo(bx + 24, by + 102);
+    ctx.lineTo(bx + 232, by + 102);
+    ctx.lineTo(bx + 252, by + 162);
+    ctx.lineTo(bx + 4, by + 162);
+    ctx.closePath();
+    ctx.fillStyle = G64.cylGrad(ctx, bx + 4, 248, col.shadow, col.base, col.hi);
+    ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.6; ctx.stroke();
+
+    // Folded satin top sheet cuff
+    ctx.beginPath();
+    ctx.moveTo(bx + 22, by + 102);
+    ctx.lineTo(bx + 234, by + 102);
+    ctx.lineTo(bx + 238, by + 122);
+    ctx.quadraticCurveTo(bx + 128, by + 130, bx + 18, by + 122);
+    ctx.closePath();
+    ctx.fillStyle = col.hi; ctx.fill(); ctx.stroke();
+
+    // Gold/Satin Trim Ribbon across comforter
+    ctx.strokeStyle = col.trim; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(bx + 16, by + 136);
+    ctx.quadraticCurveTo(bx + 128, by + 144, bx + 240, by + 136);
+    ctx.stroke();
+
+    // Bed Frame Skirt / Footboard Front Edge
+    G64.roundRect(ctx, bx + 4, by + 158, 248, 24, 6);
+    ctx.fillStyle = G64.cylGrad(ctx, bx + 4, 248, '#a86b0d', '#f5c23b', '#fff7c2');
+    ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.6; ctx.stroke();
+
+    // Sculpted Bed Legs
+    [bx + 16, bx + 226].forEach(lx => {
+      G64.roundRect(ctx, lx, by + 178, 14, 14, 4);
+      ctx.fillStyle = '#c4841d'; ctx.fill(); ctx.stroke();
+    });
+  }
+
+  function drawRoomLamp64(ctx, x, baseY, lamp, scale = 1, t = 0) {
+    const ink = '#361a4f';
+    ctx.save();
+    ctx.translate(x, baseY);
+    ctx.scale(scale, scale);
+
+    // Warm radiant light aura!
+    const pulse = 1 + Math.sin(t * 3.5) * 0.05;
+    const aura = ctx.createRadialGradient(0, -82, 8, 0, -82, 118 * pulse);
+    aura.addColorStop(0, lamp.glow);
+    aura.addColorStop(0.55, lamp.glow.replace(/0\.\d+\)/, '0.18)'));
+    aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath(); ctx.arc(0, -82, 118 * pulse, 0, Math.PI * 2); ctx.fill();
+
+    // Base Pedestal
+    G64.ellipse(ctx, 0, 0, 26, 8, G64.cylGrad(ctx, -26, 52, '#a86b0d', '#ffd24c', '#fff9c4'), ink, 2.2);
+
+    if (lamp.id === 'crystal') {
+      // Elegant gold stem + pleated ivory-rose shade with dangling crystal drops
+      ctx.fillStyle = G64.cylGrad(ctx, -5, 10, '#a86b0d', '#ffd24c', '#fff9c4');
+      ctx.fillRect(-5, -62, 10, 60); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.strokeRect(-5, -62, 10, 60);
+      G64.ellipse(ctx, 0, -34, 10, 12, G64.sphereGrad(ctx, -3, -38, 11, '#ffffff', '#e8f6ff', '#a8d4ff'), ink, 1.8);
+      // Shade
+      ctx.beginPath();
+      ctx.moveTo(-22, -104); ctx.lineTo(22, -104); ctx.lineTo(36, -58); ctx.lineTo(-36, -58); ctx.closePath();
+      ctx.fillStyle = G64.cylGrad(ctx, -36, 72, '#e8c4db', '#fff5fa', '#ffffff');
+      ctx.fill(); ctx.stroke();
+      // Dangling crystal prisms
+      [-24, -12, 0, 12, 24].forEach(cx0 => {
+        G64.ellipse(ctx, cx0, -51, 3.5, 6, '#e0f7ff', '#6aaad6', 1.2);
+      });
+    } else if (lamp.id === 'moon') {
+      // Curved brass crescent cradling a glowing sky-moon orb!
+      ctx.strokeStyle = '#e6a81e'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -2); ctx.bezierCurveTo(-36, -24, -40, -92, -6, -116); ctx.stroke();
+      ctx.strokeStyle = '#fff5b8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-2, -6); ctx.bezierCurveTo(-34, -26, -38, -90, -8, -112); ctx.stroke();
+      // Glowing Starlight Orb
+      G64.ellipse(ctx, 4, -84, 24, 24, G64.sphereGrad(ctx, -4, -92, 26, '#ffffff', '#b8e8ff', '#4ea6e8'), ink, 2.2);
+      G64.starFlare(ctx, 4, -84, 12, '#fff9c4', 0.85 + 0.15 * Math.sin(t * 5));
+    } else if (lamp.id === 'rose') {
+      // Botanical curving emerald-gold stem + layered rose blossom lamp shade!
+      ctx.strokeStyle = '#2d9968'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -2); ctx.quadraticCurveTo(18, -36, 0, -68); ctx.stroke();
+      G64.ellipse(ctx, 14, -34, 12, 5.5, '#5ad498', ink, 1.6);
+      G64.ellipse(ctx, -12, -24, 10, 5, '#5ad498', ink, 1.6);
+      // Rose petals forming glowing lamp bloom
+      [-18, 18, -9, 9, 0].forEach((px0, i) => {
+        const py0 = -84 - (i === 4 ? 6 : 0);
+        G64.ellipse(ctx, px0, py0, 16, 20, G64.sphereGrad(ctx, px0 - 3, py0 - 6, 18, '#fff0f8', '#ff8cc4', '#c93c82'), ink, 1.8);
+      });
+      G64.starFlare(ctx, 0, -86, 10, '#fff7c2', 0.8);
+    } else if (lamp.id === 'torch') {
+      // Classical Fluted Grecian Urn + Golden Flame Globe!
+      ctx.beginPath();
+      ctx.moveTo(-14, -4); ctx.quadraticCurveTo(-22, -32, -10, -56);
+      ctx.lineTo(10, -56); ctx.quadraticCurveTo(22, -32, 14, -4); ctx.closePath();
+      ctx.fillStyle = G64.cylGrad(ctx, -20, 40, '#bfa6d4', '#fffaf5', '#ffffff');
+      ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.stroke();
+      // Gold Urn Rim
+      G64.ellipse(ctx, 0, -58, 22, 7, G64.cylGrad(ctx, -22, 44, '#a86b0d', '#ffd24c', '#fff9c4'), ink, 2);
+      // Luminous warm flame-shaped glass shade
+      ctx.beginPath();
+      ctx.moveTo(-16, -60); ctx.bezierCurveTo(-26, -86, -8, -110, 0, -118);
+      ctx.bezierCurveTo(8, -110, 26, -86, 16, -60); ctx.closePath();
+      ctx.fillStyle = G64.sphereGrad(ctx, -3, -84, 28, '#ffffff', '#ffe878', '#eb9b1c');
+      ctx.fill(); ctx.stroke();
+    } else {
+      // Fairy Lantern hanging from curved golden shepherd's hook!
+      ctx.strokeStyle = '#d99b1e'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(0, -106); ctx.arc(14, -106, 14, Math.PI, 0); ctx.stroke();
+      // Hanging glass lantern
+      ctx.strokeStyle = ink; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(28, -106); ctx.lineTo(28, -94); ctx.stroke();
+      G64.roundRect(ctx, 13, -94, 30, 38, 12);
+      ctx.fillStyle = G64.sphereGrad(ctx, 25, -78, 22, '#ffffff', '#9efad8', '#33b888');
+      ctx.fill(); ctx.stroke();
+      // Lantern brass cap & bottom
+      G64.ellipse(ctx, 28, -94, 17, 5, '#ffd24c', ink, 1.8);
+      G64.ellipse(ctx, 28, -56, 15, 5, '#ffd24c', ink, 1.8);
+      // Orbiting tiny fairy fireflies
+      for (let k = 0; k < 3; k++) {
+        const a = t * 3 + k * 2.1;
+        G64.starFlare(ctx, 28 + Math.cos(a) * 20, -76 + Math.sin(a) * 14, 4.5, '#fff9c4');
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawRoomCarpet64(ctx, cx, cy, carpet) {
+    const ink = '#3b1c4f';
+    ctx.save();
+    // 3D perspective oval/rug shadow
+    G64.ellipse(ctx, cx, cy + 5, 224, 56, 'rgba(54, 18, 82, 0.22)');
+    // Outer scalloped border
+    G64.ellipse(ctx, cx, cy, 218, 52, carpet.border, ink, 2.8);
+    // Main plush pile
+    G64.ellipse(ctx, cx, cy - 1, 202, 45, G64.sphereGrad(ctx, cx - 20, cy - 12, 210, carpet.inner, carpet.base, carpet.border));
+    // Inner medallion border
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.ellipse(cx, cy - 1, 168, 35, 0, 0, Math.PI * 2); ctx.stroke();
+    G64.ellipse(ctx, cx, cy - 1, 148, 29, carpet.inner);
+
+    // Carpet decorative pattern!
+    if (carpet.pattern === 'stars') {
+      [[-86, -4], [-34, 8], [26, -6], [88, 4], [0, 0]].forEach(([dx, dy], i) => {
+        G64.starFlare(ctx, cx + dx, cy + dy, i === 4 ? 11 : 7, '#fff5a3', 0.9);
+      });
+    } else if (carpet.pattern === 'floral') {
+      [[-92, 0], [-42, -8], [42, -8], [92, 0], [0, 8]].forEach(([dx, dy]) => {
+        G64.ellipse(ctx, cx + dx, cy + dy, 12, 6, '#ff99cc', '#c94284', 1.3);
+        G64.ellipse(ctx, cx + dx, cy + dy, 4.5, 2.5, '#fff6b0');
+      });
+    } else if (carpet.pattern === 'sun') {
+      ctx.strokeStyle = '#ffdf66'; ctx.lineWidth = 3;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * 32, cy + Math.sin(a) * 8);
+        ctx.lineTo(cx + Math.cos(a) * 135, cy + Math.sin(a) * 26);
+        ctx.stroke();
+      }
+      G64.ellipse(ctx, cx, cy, 42, 11, '#fff8c4');
+    } else if (carpet.pattern === 'heart') {
+      ctx.save();
+      ctx.translate(cx, cy - 2);
+      ctx.scale(2.1, 0.65);
+      G64.heart(ctx, 0, 0, 26, '#ff75b5', '#ffe3f2');
+      ctx.restore();
+    } else if (carpet.pattern === 'stripes') {
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(cx, cy - 1, 198, 43, 0, 0, Math.PI * 2); ctx.clip();
+      const cols = ['rgba(255,180,220,0.45)', 'rgba(255,244,175,0.45)', 'rgba(175,255,225,0.45)', 'rgba(210,185,255,0.45)'];
+      for (let i = -4; i <= 4; i++) {
+        ctx.fillStyle = cols[Math.abs(i) % cols.length];
+        ctx.fillRect(cx - 210, cy - 45 + (i + 4) * 11, 420, 6);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function renderRoomFrame(ctx, now) {
+    const w = 640, h = 480;
+    const t = now * 0.001;
+    const museId = session.selectedMuse;
+    const rm = session.roomStates[museId];
+    const st = session.dollStates[museId];
+
+    const wall = ROOM_WALLS.find(x => x.id === rm.wall) || ROOM_WALLS[0];
+    const lamp = ROOM_LAMPS.find(x => x.id === rm.lamp) || ROOM_LAMPS[0];
+    const bedCol = ROOM_BED_COLORS.find(x => x.id === rm.bedColor) || ROOM_BED_COLORS[0];
+    const carpet = ROOM_CARPETS.find(x => x.id === rm.carpet) || ROOM_CARPETS[0];
+
+    const horizon = 324;
+
+    // 1. CUSTOMIZABLE BEDROOM WALLPAPER
+    const wallG = ctx.createLinearGradient(0, 0, 0, horizon);
+    wallG.addColorStop(0, wall.top);
+    wallG.addColorStop(1, wall.bot);
+    ctx.fillStyle = wallG;
+    ctx.fillRect(0, 0, w, horizon);
+
+    // Subtle striped damask wallpaper panels
+    ctx.fillStyle = wall.stripe;
+    ctx.globalAlpha = 0.42;
+    for (let x = 0; x < w; x += 42) ctx.fillRect(x, 0, 20, horizon);
+    ctx.globalAlpha = 1;
+
+    if (wall.id === 'velvet') {
+      for (let i = 0; i < 18; i++) {
+        G64.starFlare(ctx, (i * 73 + 28) % w, (i * 41 + 26) % (horizon - 50), 3.2, '#ffe878', 0.45 + 0.55 * Math.sin(t * 2.5 + i));
+      }
+    }
+
+    // Crown Molding & Wainscot Trim
+    ctx.fillStyle = '#fffaf5'; ctx.fillRect(0, 0, w, 14);
+    ctx.fillStyle = wall.trim; ctx.fillRect(0, 14, w, 5);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.52)'; ctx.fillRect(0, horizon - 54, w, 54);
+    ctx.fillStyle = wall.trim; ctx.fillRect(0, horizon - 56, w, 5);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, horizon - 7, w, 7);
+    ctx.fillStyle = wall.trim; ctx.fillRect(0, horizon, w, 3);
+
+    // Sunlit Arched Bedroom Window on Right Back Wall
+    ctx.save();
+    const wx = 492, wy = 148;
+    ctx.beginPath();
+    ctx.arc(wx, wy, 72, Math.PI, 0);
+    ctx.lineTo(wx + 72, wy + 112); ctx.lineTo(wx - 72, wy + 112); ctx.closePath();
+    ctx.fillStyle = '#fffaf5'; ctx.fill();
+    ctx.strokeStyle = '#3b1c4f'; ctx.lineWidth = 3; ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(wx, wy, 62, Math.PI, 0);
+    ctx.lineTo(wx + 62, wy + 104); ctx.lineTo(wx - 62, wy + 104); ctx.closePath();
+    ctx.clip();
+    const skyG = ctx.createLinearGradient(0, wy - 64, 0, wy + 106);
+    skyG.addColorStop(0, '#85d0ff'); skyG.addColorStop(0.65, '#d6f2ff'); skyG.addColorStop(1, '#ffe6f6');
+    ctx.fillStyle = skyG; ctx.fillRect(wx - 65, wy - 65, 130, 175);
+    G64.cloud(ctx, wx - 50 + ((t * 10) % 165), wy + 12, 0.72);
+    // Window mullions
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(wx, wy - 64); ctx.lineTo(wx, wy + 104); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(wx - 64, wy + 24); ctx.lineTo(wx + 64, wy + 24); ctx.stroke();
+    ctx.restore();
+
+    // Cute Framed Muse Portrait Crest on Center Wall
+    const fx = 344, fy = 94;
+    G64.roundRect(ctx, fx - 28, fy - 24, 56, 48, 8);
+    ctx.fillStyle = '#ffd24c'; ctx.fill(); ctx.strokeStyle = '#3b1c4f'; ctx.lineWidth = 2.2; ctx.stroke();
+    G64.roundRect(ctx, fx - 21, fy - 17, 42, 34, 5);
+    ctx.fillStyle = '#fff8fc'; ctx.fill();
+    G64.heart(ctx, fx, fy, 11, MUSES[museId].accent, '#ffffff');
+
+    // 2. 3D PERSPECTIVE FLOOR & CUSTOMIZABLE CARPET
+    G64.perspectiveFloor(ctx, w, horizon + 3, h, '#fff6fc', '#ebd6f0', 6, 10);
+    drawRoomCarpet64(ctx, 356, 412, carpet);
+
+    // 3. CUSTOMIZABLE BED (DESIGN + COLOR)
+    drawRoomBed64(ctx, 42, 186, rm.bedDesign, bedCol);
+
+    // 4. BEDSIDE NIGHTSTAND & CUSTOMIZABLE LAMP WITH LIVE WARM GLOW!
+    const nx = 344, ny = 294;
+    G64.ellipse(ctx, nx, ny + 68, 38, 10, 'rgba(54, 18, 82, 0.22)');
+    G64.roundRect(ctx, nx - 32, ny, 64, 62, 7);
+    ctx.fillStyle = G64.cylGrad(ctx, nx - 32, 64, '#d9c2e6', '#fffaf5', '#ffffff');
+    ctx.fill(); ctx.strokeStyle = '#361a4f'; ctx.lineWidth = 2.4; ctx.stroke();
+    // Nightstand drawer & gold knob
+    G64.roundRect(ctx, nx - 24, ny + 10, 48, 18, 4);
+    ctx.fillStyle = wall.bot; ctx.fill(); ctx.stroke();
+    G64.ellipse(ctx, nx, ny + 19, 3.5, 3.5, '#ffd24c', '#361a4f', 1.2);
+    G64.roundRect(ctx, nx - 37, ny - 6, 74, 10, 4);
+    ctx.fillStyle = G64.cylGrad(ctx, nx - 37, 74, '#a86b0d', '#ffd24c', '#fff9c4');
+    ctx.fill(); ctx.stroke();
+
+    drawRoomLamp64(ctx, nx, ny - 4, lamp, 0.92, t);
+
+    // 5. THE MUSE STANDING HAPPILY IN HER ROOM!
+    const recentChange = now - session.roomSparkleTime < 1300;
+    drawDoll64(ctx, 496, 424, museId, st, {
+      time: t,
+      expr: recentChange ? 'happy' : 'idle',
+      wave: recentChange || session.completedMuses[museId],
+      scale: 0.96
+    });
+
+    // Celebratory sparkles & hearts when decorating!
+    if (recentChange) {
+      const rp = (now - session.roomSparkleTime) / 1300;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 + rp * 3.5;
+        const sx = 320 + Math.cos(a) * (90 + rp * 170);
+        const sy = 250 + Math.sin(a) * (70 + rp * 110);
+        if (i % 3 === 0) G64.heart(ctx, sx, sy, 8 * (1 - rp * 0.4), '#ff6db3', '#ffe8f5');
+        else G64.starFlare(ctx, sx, sy, 8 * (1 - rp * 0.35), '#fff6a3', 1 - rp * 0.7);
+      }
+    }
+  }
+
+  /* =========================================================================
+     9C. GRAND FASHION SHOWCASE (Runway + Overall Scores for Each Muse!)
+     ========================================================================= */
+  function startFashionShowcase() {
+    const results = MUSE_ORDER.map(id => calculateOverallMuseScore(id));
+    const maxScore = Math.max(...results.map(r => r.overall));
+
+    // Check which Muses qualify for a High Score on the Leaderboard
+    results.forEach(r => {
+      r.hsRank = r.participated ? LeaderboardStore.getQualifyingRank(r.museId, r.overall) : -1;
+      r.isWinner = r.overall === maxScore && maxScore > 20;
+    });
+
+    // Build the 3 Scorecard containers (revealed sequentially as each Muse walks!)
+    const row = document.getElementById('showcase-cards-row');
+    row.innerHTML = '';
+    results.forEach(r => {
+      const muse = MUSES[r.museId];
+      const card = document.createElement('div');
+      card.className = 'showcase-muse-card';
+      card.id = `showcase-card-${r.museId}`;
+      card.innerHTML = `
+        ${r.isWinner ? '<span class="showcase-badge">👑 Best Muse!</span>' : ''}
+        <div class="showcase-muse-name">${muse.name}</div>
+        <div class="showcase-total">${r.overall} <span style="font-size:0.5em;opacity:0.85;">/ 300</span></div>
+        <div class="showcase-mini-stats">
+          <span>💅 Spa: ${r.spa} • 🛏️ Room: ${r.room} • ✨ Runway: ${r.runway}</span>
+          <span style="color:#ffe270;">${r.title}</span>
+        </div>
+        ${r.hsRank !== -1 ? `<div class="showcase-hs-pill">🏆 NEW #${r.hsRank} HIGH SCORE!</div>` : ''}
+      `;
+      row.appendChild(card);
+    });
+
+    document.getElementById('btn-showcase-skip').style.display = 'inline-block';
+    document.getElementById('btn-showcase-leaderboard').style.display = 'none';
+    document.getElementById('showcase-sub').textContent = 'Presenting the Three Muses on the Golden Runway!';
+
+    session.showcase = {
+      startTime: performance.now(),
+      results,
+      revealedPhase: -1,
+      skipped: false,
+      confetti: Array.from({ length: 65 }, (_, i) => ({
+        x: (i * 53) % 720,
+        y: (i * 37) % 480,
+        speed: 48 + (i % 5) * 18,
+        sway: 1.5 + (i % 4) * 0.7,
+        color: ['#ffd24c', '#ff75b5', '#7ce0ff', '#a8ffdf', '#d499ff'][i % 5]
+      }))
+    };
+
+    switchScreen('showcase');
+    SFX.fanfare();
+  }
+
+  function revealAllShowcaseNow() {
+    const sc = session.showcase;
+    if (!sc) return;
+    sc.skipped = true;
+    MUSE_ORDER.forEach(id => {
+      const card = document.getElementById(`showcase-card-${id}`);
+      if (card) {
+        card.classList.add('revealed');
+        const r = sc.results.find(x => x.museId === id);
+        if (r && r.isWinner) card.classList.add('winner');
+      }
+    });
+    const anyHS = sc.results.some(r => r.hsRank !== -1);
+    const lbBtn = document.getElementById('btn-showcase-leaderboard');
+    lbBtn.textContent = anyHS ? '🏆 New High Score! Enter Initials! ✨' : '🏆 View Leaderboard! ✨';
+    lbBtn.style.display = 'inline-block';
+    document.getElementById('btn-showcase-skip').style.display = 'none';
+    document.getElementById('showcase-sub').textContent = anyHS
+      ? '✨ Bravo! You set a NEW HIGH SCORE! Enter your initials on the Leaderboard! ✨'
+      : '✨ Standing ovation for Melete, Aoide & Mneme! ✨';
+  }
+
+  function renderShowcaseFrame(ctx, now) {
+    const w = 720, h = 480;
+    const sc = session.showcase;
+    if (!sc) return;
+    const t = now * 0.001;
+    const elapsed = (now - sc.startTime) * 0.001;
+
+    // Determine phase: 0=Melete (0..3.4s), 1=Aoide (3.4..6.8s), 2=Mneme (6.8..10.2s), 3=Finale (10.2s+)
+    const phaseDur = 3.4;
+    const phase = sc.skipped ? 3 : Math.min(3, Math.floor(elapsed / phaseDur));
+    const phaseT = sc.skipped ? 1 : Math.min(1, (elapsed - phase * phaseDur) / phaseDur);
+
+    if (phase > sc.revealedPhase) {
+      for (let pIdx = sc.revealedPhase + 1; pIdx <= phase; pIdx++) {
+        if (pIdx < 3) {
+          const id = MUSE_ORDER[pIdx];
+          const r = sc.results[pIdx];
+          const card = document.getElementById(`showcase-card-${id}`);
+          if (card) card.classList.add('revealed');
+          document.getElementById('showcase-sub').textContent =
+            `✨ Now Walking: ${MUSES[id].name} — Overall Score: ${r.overall} / 300! ✨`;
+          SFX.spinMagic();
+        } else {
+          revealAllShowcaseNow();
+          SFX.fanfare();
+        }
+      }
+      sc.revealedPhase = phase;
+    }
+
+    // 1. Grand Royal Fashion Hall Backdrop
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0.00, '#16082e');
+    bg.addColorStop(0.55, '#3b156e');
+    bg.addColorStop(1.00, '#220b42');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Sweeping Volumetric Runway Spotlights
+    [-1, 0, 1].forEach((dir, i) => {
+      const originX = w / 2 + dir * 230;
+      const swayX = w / 2 + Math.sin(t * 1.4 + i * 2) * 140;
+      const spG = ctx.createLinearGradient(originX, 0, swayX, h);
+      spG.addColorStop(0, 'rgba(255, 246, 190, 0.28)');
+      spG.addColorStop(1, 'rgba(255, 190, 235, 0.02)');
+      ctx.fillStyle = spG;
+      ctx.beginPath();
+      ctx.moveTo(originX - 18, 0); ctx.lineTo(originX + 18, 0);
+      ctx.lineTo(swayX + 86, h); ctx.lineTo(swayX - 86, h);
+      ctx.closePath(); ctx.fill();
+    });
+
+    // Shimmering Starlight Backdrop Wall
+    for (let i = 0; i < 34; i++) {
+      const sx = (i * 89 + 18) % w;
+      const sy = (i * 43 + 22) % 290;
+      G64.starFlare(ctx, sx, sy, i % 4 === 0 ? 5 : 2.6, i % 2 ? '#ffe880' : '#ff99d0', 0.3 + 0.7 * Math.abs(Math.sin(t * 3 + i)));
+    }
+
+    // 2. 3D Perspective Runway Stage Floor & Glowing Golden Catwalk!
+    G64.perspectiveFloor(ctx, w, 312, h, '#3a1a66', '#29104d', 6, 10);
+
+    // Central Golden-Trimmed Rose Velvet Catwalk
+    ctx.beginPath();
+    ctx.moveTo(286, 312); ctx.lineTo(434, 312);
+    ctx.lineTo(576, h); ctx.lineTo(144, h); ctx.closePath();
+    const catG = ctx.createLinearGradient(0, 312, 0, h);
+    catG.addColorStop(0, '#ff99cc'); catG.addColorStop(0.55, '#e84d9a'); catG.addColorStop(1, '#a8266b');
+    ctx.fillStyle = catG; ctx.fill();
+    ctx.strokeStyle = '#ffd24c'; ctx.lineWidth = 4.5; ctx.stroke();
+
+    // Glowing runway edge bulbs
+    for (let i = 0; i < 8; i++) {
+      const u = i / 7;
+      const ly = 320 + u * (h - 332);
+      const lxLeft = 286 - u * 138;
+      const lxRight = 434 + u * 138;
+      const pulse = 0.55 + 0.45 * Math.sin(t * 7 - i);
+      G64.starFlare(ctx, lxLeft, ly, 4.5, '#fff6a8', pulse);
+      G64.starFlare(ctx, lxRight, ly, 4.5, '#fff6a8', pulse);
+    }
+
+    // Silhouetted Cheering Audience + Camera Flashes along Left & Right Edges!
+    ctx.fillStyle = '#140624';
+    for (let i = 0; i < 7; i++) {
+      const axL = 22 + i * 24;
+      const axR = w - 22 - i * 24;
+      const ay = 396 + (i % 3) * 26;
+      G64.ellipse(ctx, axL, ay, 14, 14, '#160729');
+      G64.ellipse(ctx, axR, ay, 14, 14, '#160729');
+    }
+    // Twinkling Paparazzi Camera Flashes!
+    for (let f = 0; f < 4; f++) {
+      const flash = Math.sin(t * 9 + f * 3.7);
+      if (flash > 0.88) {
+        const fx = f % 2 === 0 ? 45 + f * 26 : w - 45 - f * 26;
+        const fy = 370 + (f % 3) * 28;
+        G64.starFlare(ctx, fx, fy, 16, '#ffffff', 0.95);
+      }
+    }
+
+    // 3. MUSES ON THE RUNWAY!
+    if (phase < 3) {
+      const id = MUSE_ORDER[phase];
+      const walkT = easeInOutCubic(Math.min(1, phaseT * 1.45));
+      const yPos = 342 + walkT * 96;
+      const scDoll = 0.58 + walkT * 0.42;
+      const spinP = phaseT > 0.42 && phaseT < 0.70 ? (phaseT - 0.42) * 3.57 : undefined;
+      drawDoll64(ctx, w / 2, yPos, id, session.dollStates[id], {
+        time: t, expr: 'happy', wave: phaseT >= 0.65, spinPhase: spinP, scale: scDoll
+      });
+    } else {
+      // Grand Finale Group Pose!
+      const finalePos = [
+        { id: 'melete', x: 196, y: 424, scale: 0.78 },
+        { id: 'aoide',  x: 360, y: 438, scale: 0.86 },
+        { id: 'mneme',  x: 524, y: 424, scale: 0.78 }
+      ];
+      finalePos.forEach(p0 => {
+        const res = sc.results.find(r => r.museId === p0.id);
+        if (res && res.isWinner) {
+          const halo = ctx.createRadialGradient(p0.x, p0.y - 92, 10, p0.x, p0.y - 92, 95);
+          halo.addColorStop(0, 'rgba(255, 245, 160, 0.55)');
+          halo.addColorStop(1, 'rgba(255, 245, 160, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(p0.x, p0.y - 92, 95, 0, Math.PI * 2); ctx.fill();
+        }
+        drawDoll64(ctx, p0.x, p0.y, p0.id, session.dollStates[p0.id], {
+          time: t, expr: 'happy', wave: true, scale: p0.scale
+        });
+      });
+
+      // Celebratory Falling Rainbow Confetti!
+      sc.confetti.forEach(c => {
+        const cy = (c.y + t * c.speed) % (h + 20) - 10;
+        const cx = (c.x + Math.sin(t * c.sway + c.y) * 18 + w) % w;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(t * 3 + c.x);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-4, -2.5, 8, 5);
+        ctx.restore();
+      });
+    }
+  }
+
+  /* =========================================================================
+     9D. HIGH SCORE INITIALS ENTRY (UP TO 4 LETTERS) & 3-MUSE LEADERBOARD
+     ========================================================================= */
+  function openLeaderboard(fromShowcase = false) {
+    session.leaderboardJustAdded = {};
+    const initialsCard = document.getElementById('lb-initials-card');
+    const qualText = document.getElementById('lb-qualifying-text');
+    const input = document.getElementById('lb-initials-input');
+
+    let qualifying = [];
+    if (fromShowcase && session.showcase) {
+      qualifying = session.showcase.results.filter(r => r.participated && r.hsRank !== -1);
+    }
+
+    if (qualifying.length > 0) {
+      const entriesByMuse = {};
+      const parts = qualifying.map(r => {
+        entriesByMuse[r.museId] = r.overall;
+        return `${MUSES[r.museId].name}: ${r.overall} pts (#${r.hsRank}!)`;
+      });
+      session.leaderboardPending = entriesByMuse;
+      qualText.textContent = `${parts.join(' • ')} — Type up to 4 letters!`;
+      input.value = '';
+      initialsCard.style.display = 'block';
+      setTimeout(() => input.focus(), 60);
+    } else {
+      session.leaderboardPending = null;
+      initialsCard.style.display = 'none';
+    }
+
+    renderLeaderboardBoards(LeaderboardStore.load());
+    switchScreen('leaderboard');
+    if (qualifying.length > 0) SFX.fanfare();
+    else SFX.sparkle();
+  }
+
+  function renderLeaderboardBoards(boards) {
+    const cols = document.getElementById('lb-columns');
+    cols.innerHTML = '';
+    const medals = ['🥇', '🥈', '🥉', '#4', '#5'];
+
+    MUSE_ORDER.forEach(id => {
+      const muse = MUSES[id];
+      const list = boards[id] || [];
+      const justIdx = session.leaderboardJustAdded[id];
+      const board = document.createElement('div');
+      board.className = 'lb-muse-board';
+      board.innerHTML = `
+        <div class="lb-muse-title" style="border-bottom-color:${muse.accent};">★ ${muse.name} ★</div>
+        <ol class="lb-list">
+          ${list.map((entry, idx) => `
+            <li class="lb-entry ${idx === 0 ? 'rank-1' : ''} ${justIdx === idx ? 'just-added' : ''}">
+              <span class="lb-rank">${medals[idx] || `#${idx + 1}`}</span>
+              <span class="lb-init">${entry.initials}${justIdx === idx ? ' ★' : ''}</span>
+              <span class="lb-pts">${entry.score} pts</span>
+            </li>
+          `).join('')}
+        </ol>
+      `;
+      cols.appendChild(board);
+    });
+  }
+
+  function submitLeaderboardInitials() {
+    if (!session.leaderboardPending) return;
+    const input = document.getElementById('lb-initials-input');
+    const raw = (input.value || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+    if (!raw) {
+      input.focus();
+      input.placeholder = 'A-Z!';
+      return;
+    }
+    const res = LeaderboardStore.recordScores(raw, session.leaderboardPending);
+    session.leaderboardPending = null;
+    session.leaderboardJustAdded = res.addedInfo;
+    document.getElementById('lb-initials-card').style.display = 'none';
+    renderLeaderboardBoards(res.boards);
+    SFX.fanfare();
+  }
+
+  function renderLeaderboardBgFrame(ctx, now) {
+    const w = 720, h = 480;
+    const t = now * 0.001;
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0.00, '#1a0a38');
+    bg.addColorStop(0.50, '#441b7d');
+    bg.addColorStop(1.00, '#240d4a');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    for (let i = 0; i < 42; i++) {
+      const sx = (i * 83 + t * 8) % w;
+      const sy = (i * 51 + 14) % h;
+      G64.starFlare(ctx, sx, sy, i % 5 === 0 ? 5.5 : 2.6, i % 2 ? '#ffe878' : '#ff99d0', 0.25 + 0.7 * Math.abs(Math.sin(t * 2.4 + i)));
     }
   }
 
@@ -3618,14 +5888,18 @@
       card.type = 'button';
       card.setAttribute('aria-label', `Pick ${muse.name}, ${muse.hairDesc}`);
 
+      const spaBadge = session.completedMuses[id]
+        ? `<span class="muse-done-badge">★ ${calculateSpaScore(id).total}/100</span>`
+        : '';
+
       card.innerHTML = `
-        ${session.completedMuses[id] ? '<span class="muse-done-badge">★ Pampered!</span>' : ''}
+        ${spaBadge}
         <div class="muse-card-stage">
           <canvas class="muse-card-canvas" width="146" height="174"></canvas>
         </div>
         <div class="muse-name">${muse.name}</div>
         <div class="muse-desc">${muse.hairDesc} • ${muse.title}</div>
-        <div class="muse-pick-tag">Play Spa! ✨</div>
+        <div class="muse-pick-tag">${session.completedMuses[id] ? 'Re-Pamper! ✨' : 'Play Spa! ✨'}</div>
       `;
 
       titleCardCanvases[id] = card.querySelector('canvas');
@@ -3641,6 +5915,7 @@
 
     const anyDone = MUSE_ORDER.some(id => session.completedMuses[id]);
     document.getElementById('btn-visit-house-early').style.display = anyDone ? 'inline-block' : 'none';
+    document.getElementById('btn-showcase-early').style.display = anyDone ? 'inline-block' : 'none';
     document.getElementById('btn-credits-early').style.display = anyDone ? 'inline-block' : 'none';
   }
 
@@ -4058,6 +6333,9 @@
       pill.style.display = 'none';
       homeBtn.style.display = 'none';
       if (name === 'title') buildMuseCards();
+    } else if (name === 'showcase' || name === 'leaderboard' || name === 'credits' || name === 'dreamhouse') {
+      pill.style.display = 'none';
+      homeBtn.style.display = 'inline-block';
     } else {
       const m = MUSES[session.selectedMuse];
       pill.style.display = 'inline-flex';
@@ -4069,7 +6347,9 @@
 
   function selectMuseAndStart(museId) {
     session.selectedMuse = museId;
-    session.dollStates[museId] = createEmptyDollState();
+    if (!session.dollStates[museId]) {
+      session.dollStates[museId] = createEmptyDollState();
+    }
     session.activeAnim = null;
     closeSubPicker();
     updateSpaButtons();
@@ -4239,6 +6519,45 @@
     document.querySelectorAll('canvas[data-icon]').forEach(cv => renderMenuIcon64(cv, cv.dataset.icon));
   }
 
+  function getCanvasLogicalPoint(canvas, clientX, clientY, logicalW, logicalH) {
+    const rect = canvas.getBoundingClientRect();
+    const elemAspect = rect.width / rect.height;
+    const contentAspect = logicalW / logicalH;
+    let drawW = rect.width, drawH = rect.height, offX = 0, offY = 0;
+    if (elemAspect > contentAspect) {
+      drawW = rect.height * contentAspect;
+      offX = (rect.width - drawW) / 2;
+    } else {
+      drawH = rect.width / contentAspect;
+      offY = (rect.height - drawH) / 2;
+    }
+    return {
+      x: ((clientX - rect.left - offX) / drawW) * logicalW,
+      y: ((clientY - rect.top - offY) / drawH) * logicalH
+    };
+  }
+
+  function findDreamhouseMuseAt(lx, ly) {
+    for (const sp of DREAMHOUSE_MUSE_SPOTS) {
+      const b = sp.hit;
+      if (lx >= b.x && lx <= b.x + b.w && ly >= b.y && ly <= b.y + b.h) return sp.id;
+    }
+    return null;
+  }
+
+  function resetSessionForNewGame() {
+    MUSE_ORDER.forEach(id => {
+      session.dollStates[id] = createEmptyDollState();
+      session.roomStates[id] = createDefaultRoomState(id);
+      session.completedMuses[id] = false;
+    });
+    session.activeAnim = null;
+    session.showcase = null;
+    session.leaderboardPending = null;
+    session.leaderboardJustAdded = {};
+    switchScreen('title');
+  }
+
   function initEvents() {
     document.querySelectorAll('.spa-btn[data-activity]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -4266,13 +6585,47 @@
 
     document.getElementById('btn-to-dreamhouse').addEventListener('click', () => {
       SFX.click();
-      goToDreamhouse(true);
+      goToDreamhouse(false);
+    });
+
+    // Interactive Dreamhouse Hover & Click on any Muse to enter her room!
+    const dhCanvas = document.getElementById('dreamhouse-canvas');
+    dhCanvas.addEventListener('pointermove', e => {
+      if (session.screen !== 'dreamhouse') return;
+      const pt = getCanvasLogicalPoint(dhCanvas, e.clientX, e.clientY, 720, 480);
+      const hitId = findDreamhouseMuseAt(pt.x, pt.y);
+      if (hitId !== session.dreamhouseHoverMuse) {
+        session.dreamhouseHoverMuse = hitId;
+        dhCanvas.style.cursor = hitId ? 'pointer' : 'default';
+        document.getElementById('dreamhouse-top-tip').textContent = hitId
+          ? `✨ Click to visit & decorate ${MUSES[hitId].name}'s Suite! ✨`
+          : '✨ Click any Muse in the Dreamhouse to visit & decorate her room! ✨';
+      }
+    });
+    dhCanvas.addEventListener('pointerleave', () => {
+      session.dreamhouseHoverMuse = null;
+      document.getElementById('dreamhouse-top-tip').textContent =
+        '✨ Click any Muse in the Dreamhouse to visit & decorate her room! ✨';
+    });
+    dhCanvas.addEventListener('click', e => {
+      if (session.screen !== 'dreamhouse') return;
+      SFX.unlock();
+      const pt = getCanvasLogicalPoint(dhCanvas, e.clientX, e.clientY, 720, 480);
+      const hitId = findDreamhouseMuseAt(pt.x, pt.y);
+      if (hitId) {
+        enterMuseRoom(hitId);
+      }
+    });
+
+    document.getElementById('btn-to-showcase').addEventListener('click', () => {
+      SFX.unlock(); SFX.click();
+      startFashionShowcase();
     });
 
     document.getElementById('btn-to-credits').addEventListener('click', () => {
       SFX.click();
       session.dreamhouseAutoCredits = false;
-      goToCredits();
+      goToCredits(false);
     });
 
     document.getElementById('btn-replay-spin').addEventListener('click', () => {
@@ -4285,6 +6638,75 @@
       SFX.click();
       session.dreamhouseAutoCredits = false;
       switchScreen('title');
+    });
+
+    // Room Decorator Controls
+    document.querySelectorAll('.room-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.unlock(); SFX.click();
+        session.roomTab = btn.dataset.roomTab;
+        updateRoomUI();
+      });
+    });
+
+    document.getElementById('btn-room-back-house').addEventListener('click', () => {
+      SFX.click();
+      goToDreamhouse(false);
+    });
+
+    document.getElementById('btn-room-pamper').addEventListener('click', () => {
+      SFX.unlock(); SFX.pickDoll();
+      selectMuseAndStart(session.selectedMuse);
+    });
+
+    document.getElementById('btn-room-to-showcase').addEventListener('click', () => {
+      SFX.unlock(); SFX.click();
+      startFashionShowcase();
+    });
+
+    // Fashion Showcase Controls
+    document.getElementById('btn-showcase-skip').addEventListener('click', () => {
+      SFX.click();
+      revealAllShowcaseNow();
+    });
+
+    document.getElementById('btn-showcase-leaderboard').addEventListener('click', () => {
+      SFX.click();
+      openLeaderboard(true);
+    });
+
+    document.getElementById('btn-showcase-house').addEventListener('click', () => {
+      SFX.click();
+      goToDreamhouse(false);
+    });
+
+    // High Score Initials (up to 4 letters) & Leaderboard Controls
+    const initialsInput = document.getElementById('lb-initials-input');
+    initialsInput.addEventListener('input', () => {
+      initialsInput.value = initialsInput.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+    });
+    initialsInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitLeaderboardInitials();
+      }
+    });
+    document.getElementById('btn-lb-save').addEventListener('click', () => {
+      SFX.unlock();
+      submitLeaderboardInitials();
+    });
+
+    document.getElementById('btn-lb-credits').addEventListener('click', () => {
+      SFX.click();
+      goToCredits(false);
+    });
+    document.getElementById('btn-lb-dreamhouse').addEventListener('click', () => {
+      SFX.click();
+      goToDreamhouse(false);
+    });
+    document.getElementById('btn-lb-new-game').addEventListener('click', () => {
+      SFX.click();
+      resetSessionForNewGame();
     });
 
     document.getElementById('btn-credits-play-again').addEventListener('click', () => {
@@ -4317,8 +6739,14 @@
     document.getElementById('btn-visit-house-early').addEventListener('click', () => {
       SFX.unlock(); SFX.click(); goToDreamhouse(false);
     });
+    document.getElementById('btn-showcase-early').addEventListener('click', () => {
+      SFX.unlock(); SFX.click(); startFashionShowcase();
+    });
+    document.getElementById('btn-leaderboard-title').addEventListener('click', () => {
+      SFX.unlock(); SFX.click(); openLeaderboard(false);
+    });
     document.getElementById('btn-credits-early').addEventListener('click', () => {
-      SFX.unlock(); SFX.click(); goToCredits();
+      SFX.unlock(); SFX.click(); goToCredits(false);
     });
 
     document.getElementById('btn-home').addEventListener('click', () => {
@@ -4367,6 +6795,12 @@
       renderScaled('reveal-canvas', 720, 480, renderRevealFrame, now);
     } else if (session.screen === 'dreamhouse') {
       renderScaled('dreamhouse-canvas', 720, 480, renderDreamhouseFrame, now);
+    } else if (session.screen === 'room') {
+      renderScaled('room-canvas', 640, 480, renderRoomFrame, now);
+    } else if (session.screen === 'showcase') {
+      renderScaled('showcase-canvas', 720, 480, renderShowcaseFrame, now);
+    } else if (session.screen === 'leaderboard') {
+      renderScaled('leaderboard-canvas', 720, 480, renderLeaderboardBgFrame, now);
     } else if (session.screen === 'credits') {
       renderScaled('credits-canvas', 720, 480, renderCreditsFrame, now);
     }
